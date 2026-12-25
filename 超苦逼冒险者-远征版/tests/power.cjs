@@ -1,0 +1,51 @@
+// 用独立的试驾存档检查电网、硝石槽和机器人预设。
+const play=require('./play.cjs');
+play(async({page,click,idle,snap,assert})=>{
+    const draft=page.getByLabel('存档 JSON');
+    async function inspect(){
+        await click('开发者模式');
+        const s=JSON.parse(await draft.inputValue());
+        await click('关闭');
+        return s;
+    }
+    await click('设置');await click('开启开发者模式');await click('双基地试驾');await click('全部科技');await click('工程物资入库');
+    const d=JSON.parse(await draft.inputValue()),b=d.world.bases[d.world.active];
+    b.buildings.toilet.own=true;
+    b.boxes.toiletUpdate.things={showerPlace:1,marshGasTank:1};
+    b.boxes.saltTray.things.saltpeter=6;
+    b.boxes.shit.things.shit=4;
+    b.boxes.bigBox.size=32;
+    Object.assign(b.boxes.bigBox.things,{fuel:4,copperOre:10,saltpeter:10,battery:2});
+    d.world.robots[0].home=d.world.active;
+    d.world.robots[0].charge=4;
+    d.world.robots.push({id:3,type:'maker',home:d.world.active,target:'',item:'',enabled:false,elapsed:0,charge:0,total:0,trips:0});
+    await draft.fill(JSON.stringify(d));await click('应用修改');
+    await click('卫生间');
+    await page.locator('.advan .art-saltpeter').first().click();
+    await click('返回');
+    const start=await inspect();
+    assert.equal(start.boxSaveData.bag.things.saltpeter,6);
+    await click('工程工坊');await click('电力');await click('修建燃油发电站');
+    assert.match(await page.locator('.x-grid-head').innerText(),/本地燃油\s*4/);
+    await page.getByLabel('预留燃油').fill('2');
+    await click('发电一次');await click('关闭自动发电');await click('开启自动发电');
+    await click('开启电泵');await snap('grid');
+    await click('调度');
+    const r=page.locator('.x-robot').nth(1),gather=page.locator('.x-robot').first();
+    await click('编辑调度',r);
+    await click('电池保供',r);await click('燃油补给',r);await click('派遣',r);
+    await click('编辑调度',gather);await click('电池原料',gather);await click('燃油原料',gather);await click('保存调度',gather);
+    await click('返回');await click('床铺');await page.locator('.advan input').first().fill('8');await click('睡觉');await click('返回');
+    const final=await inspect(),home=final.world.bases[final.world.active],grid=home.grid;
+    assert.equal(grid.reserve,2);assert(grid.pump&&grid.auto);assert.equal(grid.burned,1);
+    assert(grid.used>=6);assert.equal(home.boxes.bigBox.things.battery,12);
+    assert(final.world.robots[2].orders.some(o=>o.target==='power'));
+    assert.equal(home.boxes.bigBox.things.fuel,12);
+    assert(final.world.robots[0].orders.some(o=>o.item==='crudeOil'));
+    assert(final.world.robots[0].orders.some(o=>o.item==='saltpeter'));
+    const slot=page.locator('.x-slot').last();
+    await click('存档');await click('保存',slot);await page.reload();await idle();
+    await click('存档');await click('读取',slot);
+    assert.deepEqual(await inspect(),final);
+    console.log('硝石槽取物、电站控制、两类机器人调度、睡眠生产、存档重读通过',grid);
+}).catch(e=>{console.error(e);process.exitCode=1});

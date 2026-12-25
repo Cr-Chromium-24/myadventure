@@ -1,0 +1,41 @@
+// 用两种不同的野外选择验证界面、时间、物资、手札和读档后的防重复。
+const play=require('./play.cjs');
+play(async ({page,click,button,pick,idle,state,snap,assert})=>{
+    const save=async()=>{
+        await click('存档');await click('保存',page.locator('.x-slot').first());
+        const data=await page.evaluate(()=>JSON.parse(localStorage.getItem('expedition.save.1')));
+        await click('关闭');return data;
+    };
+    const elapsed=d=>d.time.day*24+d.time.hour;
+    const journal=async()=>{await click('远征手记');await click('七境手札');};
+    await journal();
+    await snap('survey0');
+    assert.equal(await page.locator('.x-survey-book .x-entry').count(),2);
+    await click('定位',page.locator('.x-survey-book .x-entry').filter({hasText:'石头路标'}));
+    await snap('surveymap');await click('步行前往');
+    const first=await save();
+    await click('调查石头路标');await snap('survey1');
+    await click('画幅速写');
+    assert.match(await state(),/回声点名/);
+    await click('返回地图');
+    await click('回看调查记录');
+    assert.equal(await button('翻找碎石').count(),0);
+    await click('返回地图');
+    const after=await save();
+    assert.equal(after.world.surveys['34,22'],0);
+    assert.equal(elapsed(after)-elapsed(first),0.25);
+    assert.equal(first.playerState.ps.amount-after.playerState.ps.amount,2);
+    assert.deepEqual(after.boxSaveData.bag,first.boxSaveData.bag);
+    await pick('32,28');await click('步行前往');
+    await click('调查会走的路牌');await click('收拾散木');await snap('survey2');
+    await click('返回地图');const close=await save();
+    assert.equal(close.world.surveys['32,28'],1);
+    assert.equal(close.boxSaveData.bag.things.wood,2);
+    await page.reload();await idle();await click('存档');await click('读取',page.locator('.x-slot').first());
+    await journal();await snap('surveybook');
+    assert.match(await state(),/调查 2 \/ 80 处/);
+    assert.match(await state(),/草浪里的刻度/);
+    assert.match(await state(),/回声点名/);
+    await click('关闭');assert.deepEqual(await save(),close);
+    console.log('手札、物资、时钟、读档与不可重复调查均通过');
+}).catch(e=>{console.error(e);process.exitCode=1});
