@@ -142,7 +142,7 @@
     // 10×8 分区内用独立随机序列选点。点间至少四格，避开起点周围和所有剧情地点。
     function scatter() {
         const found = new Map(), chosen = [], assigned = {};
-        const fixed = Object.values(A.sites);
+        const fixed = A.surveyAnchors;
         let seed = 3283;
         const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
         const width = A.W / 10, height = A.H / 8;

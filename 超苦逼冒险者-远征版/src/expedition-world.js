@@ -45,7 +45,7 @@
         const p = A.sites[id], data = PLACE_DATA[id];
         return !!p && (s.world.seen[key(p)] || (signals[id] && s.world.radio.started) ||
             (data && (s.placeSaveData[id].visited || (!lockReason(s,id) &&
-                (data.requireEvent || data.science || data.season || id === 'orchard')))));
+                (data.requireEvent || data.science || data.season || id === 'orchard' || id === 'switchyard')))));
     }
 
     function makeBase(p, name, old) {
@@ -192,6 +192,9 @@
         r.partial = key(dest) !== key(to);
         r.to = dest;
         r.mode = mode;
+        if (r.fuel && s.eventSaveData.snowRide && s.eventSaveData.snowRide.experienced) {
+            r.fuel = Math.round(r.fuel * 800) / 1000;
+        }
         r.reason = r.fuel > fuel(s) ? '燃油不足，补充燃油或改为步行' :
             survivalWarning(s,r.hours);
         return r;
@@ -354,7 +357,8 @@
             advance(dt) {
                 now += dt;
                 if (panels.length) while (nextHour <= now + 1e-9) {
-                    for (const base of panels) ExpGrid.sun(base,nextHour % 24,s.season);
+                    const beacon = s.eventSaveData.snowLamp && s.eventSaveData.snowLamp.experienced;
+                    for (const base of panels) ExpGrid.sun(base,nextHour % 24,s.season,beacon);
                     nextHour++;
                 }
                 for (const {work,rate} of plots) for (const e of work.list) {
@@ -434,6 +438,6 @@
         }
     }
     global.ExpWorld = {init, makeBase, sync, mount, local, personal, here, key, atBase, enter, recall,
-        siteName, known, lockReason, seasons, modes, signals, radius, parked, stock, fuel,
+        siteName, known, lockReason, seasons, modes, signals, radius, parked, stock, spend, fuel,
         move, trip, project, build, rebirth, dayOver, tick, log, finishRadio, scienceLevel};
 })(window);

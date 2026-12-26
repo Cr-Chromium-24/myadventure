@@ -37,6 +37,16 @@
         signal4:      {x: 23, y: 44},
         signal5:      {x:  4, y: 23}
     };
+    // 七境手札的随机序列依赖最初这批地点。新车站选在旧调查点之外。
+    const surveyAnchors = Object.values(sites);
+    Object.assign(sites, {
+        switchyard:   {x:12, y:12},
+        rootwood:     {x: 4, y:18},
+        brassPit:     {x: 5, y:11},
+        dayGarden:    {x:12, y: 5},
+        bellFerry:    {x: 1, y: 7},
+        platformZero: {x: 5, y: 1}
+    });
     const terrains = {
         plain:  {name: '草原', color: '#ced298', cost: 0.25},
         forest: {name: '林地', color: '#78a482', cost: 0.30},
@@ -232,5 +242,5 @@
         return null;
     }
 
-    global.ExpAtlas = {W, H, start, sites, terrains, key, inside, siteAt, terrain, reveal, route};
+    global.ExpAtlas = {W, H, start, sites, surveyAnchors, terrains, key, inside, siteAt, terrain, reveal, route};
 })(window);

@@ -15,7 +15,7 @@ function load(name) {
 ['lib', 'data_item', 'data_studio', 'data_event', 'data_place', 'data_mst', 'data_dungeon'].forEach(load);
 const original = Object.fromEntries(['ITEM_DATA', 'PLACE_DATA', 'SCIENCE_DATA', 'MST_DATA', 'EVENT_DATA']
     .map(key => [key, new Set(Object.keys(game[key]))]));
-['expedition-data', 'data', 'expedition-atlas'].forEach(load);
+['expedition-data', 'expedition-snow', 'data', 'expedition-atlas'].forEach(load);
 
 const {ITEM_DATA: items, SCIENCE_DATA: science, PLACE_DATA: sites, PLACE_INIT: initial,
     EVENT_DATA: events, MST_DATA: enemies, BUILDING_DATA: buildings, ExpData: {plans}} = game;
@@ -28,10 +28,15 @@ function added(key, names) {
     assert.deepEqual(current.filter(id => !original[key].has(id)).sort(), [...names].sort(), key);
     for (const id of original[key]) assert.ok(game[key][id], 'Missing original ' + id);
 }
-added('ITEM_DATA', materials.concat(labs));
+const snowGoods = ['frostResin','bellOre','dayBerry','starSand','whistle','bellHeart','nightCore','auroraShard',
+    'pineBoots','dayWine','switchBlade','ringRifle','sunWand','ferryMail','nightWatch','auroraLantern'];
+added('ITEM_DATA', materials.concat(labs,snowGoods));
 added('SCIENCE_DATA', labs);
-added('EVENT_DATA', quests);
-added('MST_DATA', ['scrapMole', 'echoWarden']);
+added('EVENT_DATA', quests.concat(['snowStart','snowTimber','snowBrass','snowDay','snowChord','snowBell',
+    'snowCross','snowStop','snowRide','snowLamp','snowNight']));
+added('MST_DATA', ['scrapMole','echoWarden','railRat','resinStag','chimeBat','glassMoth','iceOar','ashHound',
+    'rootKing','bronzeMaw','sunQueen','bellWhale','lastDriver','polarHunt']);
+places.push('switchyard','rootwood','brassPit','dayGarden','bellFerry','platformZero');
 added('PLACE_DATA', places);
 assert.deepEqual(Object.keys(plans).sort(),
     ['base', 'road', 'rail', 'car', 'train', 'plane', 'gatherer', 'hauler', 'maker', 'airstrip', 'generator','solar','store'].sort());
@@ -44,8 +49,13 @@ function checkList(list, allowVitals = false) {
         assert.ok(Number.isInteger(n) && n > 0, 'Invalid count for ' + id);
     }
 }
-for (const id of materials) {
+for (const id of materials.concat(snowGoods)) {
     const item = items[id];
+    const recipe = game.MAKE_DATA[id] || game.ALCHEMY_DATA[id];
+    if (recipe && snowGoods.includes(id)) {
+        assert.ok(events[recipe.event]);
+        checkList(recipe.require);
+    }
     assert.ok(game.TYPE_DATA[item.type] && item.name && item.desc && item.value > 0, id);
 }
 for (const id of labs) {

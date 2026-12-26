@@ -232,5 +232,5 @@
         d_2: '“爸，今年给我留两罐果酱。”电台那头传来一声笑。值夜员送你电路板和燃油。“长夜电台还连着五座信号台。听听它们的故事吧。”'
     };
 
-    root.ExpData = {plans: plans};
+    root.ExpData = {plans: plans, material: material, deposit: deposit};
 })(window);

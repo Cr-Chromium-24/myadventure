@@ -9,7 +9,7 @@ const read = name => fs.readFileSync(path.join(__dirname, '../src', name + '.js'
 const game = vm.createContext({React: {}, jQuery: {}});
 game.window = game;
 for (const file of ['lib', 'data_item', 'data_studio', 'data_event', 'data_place', 'data_mst',
-    'data_dungeon', 'expedition-data', 'data', 'expedition-atlas', 'expedition-survey',
+    'data_dungeon', 'expedition-data', 'expedition-snow', 'data', 'expedition-atlas', 'expedition-survey',
     'expedition-world', 'expedition-robots', 'expedition-post', 'expedition-save']) {
     vm.runInContext(read(file), game, {filename: file});
 }
@@ -45,6 +45,9 @@ test('地图固定复现，80 处各有独立名称和两个结局，覆盖全�
     vm.runInContext('Math.random = () => { throw Error("地图不应消耗战斗随机数"); };', isolated);
     vm.runInContext(read('expedition-survey'), isolated);
     assert.equal(cells.length, 80);
+    const oldMap = cells.map(c => c.key+':'+c.event.name).join('|');
+    assert.equal(require('node:crypto').createHash('sha256').update(oldMap).digest('hex'),
+        '46644d7ef46454b2dd207b5a5b2b7ef9d54dc6717eeed85c726fd2290c5b91be');
     assert.equal(new Set(cells.map(c => c.event.name)).size, 80);
     assert.equal(new Set(cells.flatMap(c => c.event.choices.map(q => q.result))).size, 160);
     const counts = {};

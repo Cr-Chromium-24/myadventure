@@ -197,6 +197,10 @@ var DeveloperPanel=React.createClass({
             if(action==='jump'){
                 var id=this.state.site,p=XA.sites[id],place=PLACE_DATA[id];
                 if(place && place.requireEvent)s.eventSaveData[place.requireEvent].experienced=true;
+                if(id==='bellFerry'||id==='platformZero'){
+                    ['snowStart','snowTimber','snowBrass','snowDay','snowChord'].forEach(function(key){s.eventSaveData[key].experienced=true;});
+                    if(id==='platformZero')s.eventSaveData.snowBell.experienced=true;
+                }
                 if(place && place.science)s.boxSaveData.scienceTable.things[place.science]=1;
                 if(XW.signals[id])w.radio.started=true;
                 s.currentScene='branch';
@@ -285,7 +289,8 @@ function Guide(p){
         ['发动机的轰鸣','从旧车坞取回回收件，抽取原油。研究燃油精炼、内燃机，建造汽车。','oilField',w.vehicles.some(function(v){return v.type==='car';})],
         ['值夜的人','首次进入风向台，记下五座信号台的坐标。','observatory',w.radio.started],
         ['让齿轮转起来','从赤铜岭带回铜矿，研究电工基础和自动控制。在工程工坊制造机器人。','copperRidge',w.robots.length>0],
-        ['转生之石','备好魂晶石，在地牢入口打破魔王的封印。','dunguen',s.generation>0]
+        ['转生之石','备好魂晶石，在地牢入口打破魔王的封印。','dunguen',s.generation>0],
+        ['雪线末班车','带 2 节电池和 4 根铜线前往西北折返站。手记的「雪线末班车」页可追踪车票和站点。','switchyard',!!ExpSnow.ending(s)]
     ];
     function row(j){
         var can=j[2]&&XW.known(s,j[2])&&g.canSave();
@@ -538,6 +543,14 @@ var SupplyGuide=React.createClass({
                 source.push(node.action+'「'+node.name+'」每次 '+amount*(1+(s.skill.greedy||0)*SKILL_DATA.greedy.buff)+' 件'+
                     (need.length?' · 需要'+need.join('、'):'')+(ps.visited?' · 剩余 '+ps.resource[r].amount+' 次':''));
             });
+            if(p.snow){
+                var guardian=ExpSnow.stations[id].boss;
+                var bosses=id==='platformZero'?[guardian,'polarHunt']:[guardian];
+                bosses.forEach(function(m){
+                    var foe=MST_DATA[m];
+                    if(foe&&(foe.reward[current]||foe.chanceGet[current]))source.push((m==='polarHunt'?'结局后挑战':'挑战')+'「'+foe.name+'」'+(foe.reward[current]?'必得':'有几率获得'));
+                });
+            }
             Object.keys(p.mst||{}).forEach(function(m){
                 var enemy=MST_DATA[m];
                 if(enemy.reward&&enemy.reward[current]||enemy.chanceGet&&enemy.chanceGet[current])source.push('狩猎「'+enemy.name+'」'+(enemy.reward&&enemy.reward[current]?'可获得':'有几率获得'));
@@ -575,10 +588,11 @@ var Journal=React.createClass({
         var g=this.props.game,s=g.state,w=s.world,page=this.state.page;
         return <div>
             <h3>远征手记</h3>
-            <div className="x-tabs x-book-tabs">{['guide','supply','survey','radio','post','bases','log'].map(function(id,i){
-                return <button key={id} className={page===id?'selected':''} onClick={function(){this.setState({page:id})}.bind(this)}>{['目标','物资','七境手札','长夜电台','远方邮差','基地','行程记录'][i]}</button>
+            <div className="x-tabs x-book-tabs">{['guide','supply','snow','survey','radio','post','bases','log'].map(function(id,i){
+                return <button key={id} className={page===id?'selected':''} onClick={function(){this.setState({page:id})}.bind(this)}>{['目标','物资','雪线末班车','七境手札','长夜电台','远方邮差','基地','行程记录'][i]}</button>
             }.bind(this))}</div>
             {page==='guide'?<Guide game={g}/>:null}
+            {page==='snow'?<SnowJournal game={g}/>:null}
             {page==='supply'?<SupplyGuide game={g} item={this.state.item}/>:null}
             {page==='survey'?<SurveyBook game={g}/>:null}
             {page==='radio'?<RadioLog game={g}/>:null}

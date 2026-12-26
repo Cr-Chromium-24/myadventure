@@ -9,8 +9,6 @@ var mainjs=Text(function(){/*
 
 
 'use strict';
-//引入React动画库
-var ReactCSSTransitionGroup = React.addons.CSSTransitionGroup;
 
 
 function IsPC(){
@@ -2141,27 +2139,14 @@ var TradeListComponent = React.createClass({
 var MsgBox = React.createClass({
     contextTypes:{
         msgList:React.PropTypes.array.isRequired,
-        showMsg:React.PropTypes.func.isRequired,
         setStateFromChildren:React.PropTypes.func.isRequired,
-    },
-    componentWillMount:function(){
     },
     componentWillUnmount:function(){
         this.context.setStateFromChildren({msgList:[]});
     },
     render: function() {
-        var msgList = this.context.msgList;
-        var list = [];
-        for (var i = msgList.length - 1; i >= 0; i--) {
-            list[msgList.length - i] = msgList[i];
-        };
-        return (
-        <div className='msgShow'>
-            <ReactCSSTransitionGroup transitionEnterTimeout = {200} transitionLeaveTimeout = {1000} transitionName = "msg" className = "msg">
-                {list}
-            </ReactCSSTransitionGroup>
-        </div>
-        );
+        // 胜利时战场会立即卸载，消息入场动画不能再回调已移除的节点。
+        return <div className="msgShow"><div className="msg">{this.context.msgList.slice().reverse()}</div></div>;
     }
 });
 //all the building at home
@@ -3118,6 +3103,7 @@ var PlaceComponent = React.createClass({
         return <div className="siteView">
                     <div className="siteToolbar"><BtnHome placeName={name}/><span>{name === 'observatory'?'旧频率里传来求救声。五处信号台已记入手记。':PLACE_DATA[name].desc}</span></div>
                     <div className="tableOuter">
+                    {PLACE_DATA[name].snow?<SnowSite game={this.props.game} id={name}/>:null}
                     <table className="table table-condensed table-hover">
                     {this.getPermittion() && haveResources?<thead><tr><td>资源</td><td>总量</td><td>生长</td><td>获得物品</td><td>需要</td><td></td></tr></thead>:null}
                     <tbody>
@@ -3412,7 +3398,7 @@ var BattleChoiceComponent = React.createClass({
                                 <td><SelectComponent defaultV = {selectedWeapon} handleChange = {this.handleChange} index = {index}>{getOptions(index)}</SelectComponent></td>
                                 <td>射程优势(<span style = {{color:chance>0?COLOR.GREEN:COLOR.RED}}>{Math.ceil(chance*100)}%</span>)</td>
                                 <td><RequireComponent requireList = {require}/></td>
-                                <td><span className = 'damage'>{this.props.getDamage(selectedWeapon)}</span> vs <span className = 'damage'>{this.props.mstDmg}</span></td>
+                                <td><span className = 'damage'>{this.props.getDamage(selectedWeapon)}</span> vs <span className = 'damage'>{this.props.counter(selectedWeapon)}</span></td>
                                 <td><BtnComponent desc = {typeDesc[type]||'攻击'} disabled = {this.checkWeaponDisabled.bind(this,selectedWeapon)()} handleRightClick = {this.handleInterval.bind(null,index)} handleClick = {this.props.handleAttack.bind(null,selectedWeapon)}/></td>
                             </tr>);
             };
@@ -3625,8 +3611,17 @@ var BattleComponent = React.createClass({
         }
 
         //天赋技能
-        dmg *= (skill.fighter || 0) * SKILL_DATA.fighter.buff +1
+        dmg *= (skill.fighter || 0) * SKILL_DATA.fighter.buff +1;
+        if(this.matchesBeat(selectedWeapon)) dmg *= 1.5;
         return Math.ceil(dmg);
+    },
+    matchesBeat:function(weapon){
+        var phase=ExpSnow.phase(this.props.mst,this.step);
+        return phase && phase.type===this.getDamageBuffType(weapon);
+    },
+    counter:function(weapon){
+        var dmg=this.getMstDamage(MST_DATA[this.props.mst].damage);
+        return this.matchesBeat(weapon)?Math.ceil(dmg/2):dmg;
     },
     getMstDamage:function(damage){
         if(this.props.mstState && this.props.mstState.dmg){
@@ -3697,10 +3692,10 @@ var BattleComponent = React.createClass({
     },
     handleAttack:function(weapon){
         var maxHp = this.context.mstState.maxHp;
-        this.step ++ ;
         var mst = this.props.mst;
         var playerDmg = this.getPlayerDamage(weapon);
-        var enermyDmg = this.getMstDamage(MST_DATA[mst].damage);
+        var enermyDmg = this.counter(weapon);
+        this.step ++ ;
         var currentEquip = this.context.currentEquip;
         var skill = this.context.skill;
         var weaponType = ITEM_DATA[weapon].weaponType;
@@ -3862,6 +3857,7 @@ var BattleComponent = React.createClass({
             }
         }
 
+        if(this.props.onVictory)this.props.onVictory();
         var wind = this.props.winScene?this.props.winScene:(
                 <div>
                     <RegisterComponent willUnmount = {this.props.onWin} itemList = {rewardList}/>
@@ -3883,7 +3879,8 @@ var BattleComponent = React.createClass({
                     <BattleCharactorComponent name = '你' maxHp = {this.context.getMaxState('hp')} currentHp = {playerHp}/>
                     &nbsp;<span className="vs">vs</span>&nbsp;
                     <BattleCharactorComponent  name = {mst.name} maxHp = {mst.maxHp} currentHp = {mst.hp} prefix = {this.props.prefix}/>
-                    <BattleChoiceComponent getRequire = {this.getRequire} getRunChance = {this.getRunChance} getChance = {this.getChance} handleAttack = {this.handleAttack} handleRun = {this.handleRun} getDamage = {this.getPlayerDamage} mstDmg = {this.getMstDamage(this.context.mstState.damage)}/>
+                    {MST_DATA[mstName].cycle?<SnowBeat id={mstName} step={this.step}/>:null}
+                    <BattleChoiceComponent counter={this.counter} getRequire = {this.getRequire} getRunChance = {this.getRunChance} getChance = {this.getChance} handleAttack = {this.handleAttack} handleRun = {this.handleRun} getDamage = {this.getPlayerDamage} mstDmg = {this.getMstDamage(MST_DATA[mstName].damage)}/>
                     <MsgBox/>
                 </div>
     }
@@ -4353,7 +4350,7 @@ var AdvanComponent = React.createClass({
             if(name==='home') scene = <HomeComponent/>;
             else if(name==='branch') scene = <ExpMap/>;
             else if(name==='dungeon') scene = <DungeonComponent/>;
-            else scene = <PlaceComponent key={name} place={name}/>;
+            else scene = <PlaceComponent key={name} place={name} game={game}/>;
         }
         return <section className={'panel advanMain scene-'+name+(s.wind?' in-window':'')}>
             <SceneHeading game={game}/>
@@ -4756,8 +4753,9 @@ var MainComponent = React.createClass({
         this.setState({msgList:msgList});
         setTimeout((function(){
             var msgList = this.state.msgList;
-            if(msgList.length==0)return;
-            msgList.splice(0,1);
+            var index = msgList.indexOf(msg);
+            if(index<0)return;
+            msgList.splice(index,1);
             this.setState({msgList:msgList});
         }).bind(this),MSG_TIME)
     },

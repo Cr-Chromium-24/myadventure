@@ -11,7 +11,7 @@
     const materials = new Set([
         'wood', 'bark', 'fruit', 'herb', 'wheat', 'part', 'water', 'flower', 'seed',
         'iron', 'saltpeter', 'carrot', 'hay', 'fertilizer', 'fish', 'veg',
-        'stone', 'copperOre', 'crudeOil', 'scrap'
+        'stone', 'copperOre', 'crudeOil', 'scrap', 'frostResin', 'bellOre', 'dayBerry', 'starSand'
     ]);
     const tools = new Set(['ps', 'axe', 'pickaxe', 'shovel', 'hoe']);
     const denBoxResources = new Set(['town:gold', 'town:gem', 'goblinTown:ironStatue', 'goblinTown:woodStatue']);
