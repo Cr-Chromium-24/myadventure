@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="490" height="100" viewBox="0 0 490 100">
+  <defs>
+    <linearGradient id="night" x2="0" y2="1">
+      <stop stop-color="#18334b"/><stop offset="1" stop-color="#669d9c"/>
+    </linearGradient>
+    <linearGradient id="fade">
+      <stop stop-color="#173946"/><stop offset=".54" stop-color="#173946" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="beam">
+      <stop stop-color="#ffdb85" stop-opacity="0"/><stop offset="1" stop-color="#fff2bf" stop-opacity=".78"/>
+    </linearGradient>
+    <path id="pine" d="M0 0l-5 11h3l-6 9h4l-7 10h22L4 20h4l-6-9h3z"/>
+    <g id="coach">
+      <path d="M0 0h71v23H0z" fill="#872f28"/>
+      <path d="M-1 0Q0-5 5-5h61q5 0 6 5z" fill="#d2ded4"/>
+      <path d="M0 1h71v4H0zM0 16h71v4H0z" fill="#192e39"/>
+      <path d="M5 7h7v6H5zm11 0h7v6h-7zm11 0h7v6h-7zm11 0h7v6h-7zm11 0h7v6h-7zm11 0h6v6h-6z" fill="#ffd48a"/>
+      <circle cx="11" cy="22" r="5"/><circle cx="60" cy="22" r="5"/>
+    </g>
+  </defs>
+  <path fill="url(#night)" d="M0 0h490v100H0z"/>
+  <circle cx="355" cy="32" r="23" fill="#fae8bb"/>
+  <path fill="#59818b" d="M45 80l102-34 41 5 71-31 29 11 14-4 56 28 42-22 36 7 54-21v70z"/>
+  <path fill="#d7e6df" d="M201 45l58-25 29 11 14-4 35 18-32-11-7 5-23-7-8 4-11-9-14 9-4-2zM367 50l33-17 36 7 54-21v11l-14-3-43 21-27-9-7 4-4-2z"/>
+  <g fill="#264957">
+    <path d="M50 47l140-21 83 32 48-15 63 22 106-21v47H50z"/>
+    <use href="#pine" x="219" y="15"/><use href="#pine" x="239" y="29"/><use href="#pine" x="304" y="23"/>
+    <use href="#pine" x="381" y="37"/><use href="#pine" x="471" y="22"/>
+  </g>
+  <path fill="#b4d7d5" d="M0 75l158-19 83 13 139-4 110-9v44H0z"/>
+  <g fill="#152e39">
+    <path d="M0 87h490v13H0zM251 86l7-7h5V65h25V55h5v-6h-9v-3h34v3h-3v31h5v2h-29v-3h-24v4h-5v3z"/>
+    <path d="M261 55h12l-2 5v8h-8v-8zM259 56h15v-4h-15zM280 67v-6q0-7 7-5v11z"/>
+    <path fill="#b34a34" d="M259 74h56v4h-56zM291 49h24v14h-24z"/>
+    <path fill="#ffcf76" d="M296 51h6v9h-6zm9 0h6v9h-6z"/>
+    <circle cx="270" cy="83" r="4"/><circle cx="282" cy="81" r="6"/><circle cx="297" cy="81" r="6"/><circle cx="311" cy="81" r="6"/>
+    <path stroke="#cf8463" stroke-width="2" d="M282 80l14 3 15-3"/>
+    <use href="#coach" x="322" y="60"/><use href="#coach" x="398" y="60"/><use href="#coach" x="474" y="60"/>
+    <use href="#pine" x="164" y="40"/><use href="#pine" x="180" y="29"/><use href="#pine" x="208" y="52"/>
+    <use href="#pine" x="467" y="66"/>
+  </g>
+  <path fill="url(#beam)" d="M259 65v6l-91 15V50z"/>
+  <circle cx="259" cy="68" r="3" fill="#fff9c6"/>
+  <path d="M265 50q-16-8 5-13-8-13 17-11 4-12 18-7 3-10 20-10 6-11 24-9h-33q-14 0-19 11-20-3-23 9-28 0-23 14-6 11 14 16" fill="#d3e2dc" opacity=".7"/>
+  <path d="M161 7h2m45 9h2m13 33h2m21 7h2m37-44h2m37 22h2m37 11h2m30-29h2m28 9h2m8-17h2m17 39h2m19-31h2M195 57h2m152-8h2m62-5h2m-131 0h2m87-35h2" stroke="#fff9eb" stroke-width="2"/>
+  <path d="M0 0h490v100H0z" fill="url(#fade)"/>
+</svg>
