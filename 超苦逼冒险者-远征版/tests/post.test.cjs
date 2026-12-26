@@ -9,7 +9,7 @@ const read = id => fs.readFileSync(path.join(__dirname, '../src', id + '.js'), '
 const game = vm.createContext({React: {}, jQuery: {}});
 game.window = game;
 for (const id of ['lib', 'data_item', 'data_studio', 'data_event', 'data_place', 'data_mst',
-    'data_dungeon', 'expedition-data', 'data', 'expedition-atlas', 'expedition-survey',
+    'data_dungeon', 'expedition-data', 'expedition-snow', 'data', 'expedition-atlas', 'expedition-survey',
     'expedition-robots', 'expedition-world', 'expedition-post', 'expedition-save']) {
     vm.runInContext(read(id), game, {filename: id});
 }

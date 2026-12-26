@@ -10,7 +10,7 @@ const game = vm.createContext({React: {}, jQuery: {}});
 game.window = game;
 for (const name of [
     'lib', 'data_item', 'data_studio', 'data_event', 'data_place', 'data_mst', 'data_dungeon',
-    'expedition-data', 'data', 'expedition-atlas', 'expedition-factory', 'expedition-robots'
+    'expedition-data', 'expedition-snow', 'data', 'expedition-atlas', 'expedition-factory', 'expedition-robots'
 ]) {
     const file = path.join(__dirname, '../src', name + '.js');
     vm.runInContext(fs.readFileSync(file, 'utf8'), game, {filename: name});
@@ -53,7 +53,8 @@ test('只开放已探索、已进入、未封锁、允许自动采集的原版�
         assert.ok(!bots.targets(s, r).includes(id), id);
     }
     for (const [target, item] of [['scrapyard', 'scrap'], ['oilField', 'crudeOil'],
-        ['copperRidge', 'copperOre'], ['orchard', 'fruit'], ['town', 'part']]) {
+        ['copperRidge', 'copperOre'], ['orchard', 'fruit'], ['town', 'part'], ['rootwood','frostResin'],
+        ['brassPit','bellOre'], ['dayGarden','dayBerry'], ['bellFerry','starSand'], ['platformZero','starSand']]) {
         assert.ok(bots.items(s, r, target).includes(item), target);
     }
     for (const [target, item] of [['town', 'gem'], ['town', 'gold'], ['mine', 'iron'],
