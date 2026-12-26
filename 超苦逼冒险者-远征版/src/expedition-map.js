@@ -153,6 +153,7 @@ function RouteInfo(p){
         {find?<p className="x-yields">{base?find.name+' · ':''}{recorded?'七境手札已收录':'野外发现 · 抵达后可调查'}</p>:null}
         {w.marks[k]?<small>标记 · {w.marks[k]}</small>:null}
         {lock?<p className="warn"><XIcon name="lock" size={14}/>{lock}</p>:null}
+        {place&&place.snow&&!lock?<p className="warn">雪线末班车 · {id==='switchyard'&&!XS.done(s,'snowStart')?'带电池 2、铜线 4':'高危区域'}<br/>战斗自选，可安全采集。</p>:null}
         {getLength(yields)?<p className="x-yields">{Object.keys(yields).slice(0,6).map(function(x){return ITEM_DATA[x].name}).join('、')}</p>:null}
         {destination?<div className="x-delivery">
             <strong>邮差委托 · {post.expired?'已逾期':'剩 '+xPostTime(post.remaining)}</strong>
@@ -173,7 +174,7 @@ function RouteInfo(p){
             {!place&&!base&&!isSignal&&!find?<small>选中其他格子以预览路线。</small>:null}
         </div>:<div className="x-travel">
             {r.partial?<p>前方有雾，先探至 {xCoord(r.to)}。</p>:null}
-            {r.path.length?<div className="x-estimate"><strong>{r.mode==='plane'?'直飞':r.path.length+' 格'}</strong><span>{xNumber(r.hours)} 小时</span>{r.fuel?<span>耗油 {r.fuel}</span>:null}</div>:null}
+            {r.path.length?<div className="x-estimate"><strong>{r.mode==='plane'?'直飞':r.path.length+' 格'}</strong><span>{xNumber(r.hours)} 小时</span>{r.fuel?<span>耗油 {r.fuel}{s.eventSaveData.snowRide.experienced?' · 已省 20%':''}</span>:null}</div>:null}
             {r.arrival?<div className="x-arrival">
                 <div>预计第 {r.arrival.day} 天 {xTime(r.arrival.hour)} 抵达</div>
                 <span className={r.full<=12?'warn':''}><XIcon name="full" size={14}/>满腹 {Math.max(0,r.full)}</span>

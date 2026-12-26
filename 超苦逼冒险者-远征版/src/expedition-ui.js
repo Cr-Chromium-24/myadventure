@@ -56,7 +56,9 @@ function XIcon(p) {
 }
 function ItemArt(p) {
     var id=p.item, data=ITEM_DATA[id];
-    var name=({axe:'build',wood:'full',water:'moist',bread:'full',part:'settings',pickaxe:'build',fuel:'fuel',crudeOil:'fuel',battery:'ps',circuit:'robot',paper:'book',bark:'full',scroll:'map',fruit:'farm',herb:'farm'})[id] ||
+    var name=({axe:'build',wood:'full',water:'moist',bread:'full',part:'settings',pickaxe:'build',fuel:'fuel',crudeOil:'fuel',battery:'ps',circuit:'robot',paper:'book',bark:'full',scroll:'map',fruit:'farm',herb:'farm',
+        frostResin:'moist',bellOre:'magicTable',starSand:'skill',dayBerry:'sun',dayWine:'alchemyTable',whistle:'rail',bellHeart:'settings',nightCore:'train',auroraShard:'magicTable',
+        pineBoots:'walk',ringRifle:'target',sunWand:'sun',nightWatch:'clock',auroraLantern:'radio'})[id] ||
         ({food:'farm',cooked:'full',met:'bigBox',weapon:'build',poizon:'alchemyTable',equip:'skill',quest:'flag',tool:'build',bullet:'ps',art:'magicTable'})[data.type];
     return <span className={'x-item-art art-'+data.type+' art-'+id}><XIcon name={name} size={20}/></span>;
 }
@@ -97,7 +99,9 @@ function SceneHeading(p){
 }
 function FieldHint(p) {
     var s=p.game.state, w=s.world, text='走到地点所在的格子，选择进入。开车前记得带上燃油。';
-    if(!s.placeSaveData.forest.visited)text='出门后选中西北方的静谧森林。带上斧子砍两次树，就能做床铺和制造台了。';
+    if(XS.stations[s.currentScene]&&s.mstState.cycle)text='留意本回合弱点。两行可以选不同武器，伤害已经算入弱点加成。想撤退时点「跑路」。';
+    else if(XS.stations[s.currentScene]||XS.stations[XA.siteAt(w.pos.x,w.pos.y)])text=snowNext(s);
+    else if(!s.placeSaveData.forest.visited)text='出门后选中西北方的静谧森林。带上斧子砍两次树，就能做床铺和制造台了。';
     else if(s.currentScene==='forest')text='采集后点「全部拾取」。给流浪汉一些吃的，他认得去银溪镇的路。';
     else if(!s.buildingSaveData.sleepPlace.own && s.currentScene==='home')text='用 2 份树皮建床铺，睡觉能恢复体力。冬天还需要暖床科技。';
     else if(!s.eventSaveData.tramp.experienced)text='静谧森林里有人在求救。点背包里的食物交给他，听听小镇的消息。';
@@ -105,6 +109,7 @@ function FieldHint(p) {
     else if(!s.boxSaveData.scienceTable.things.surveying) text='建造制造台和科研台。学会材料提纯，再研究勘测营造，就能修路和建立新基地。';
     else if(!w.radio.started) text='请溪流的长者标注湿地，然后去风向台。也许那台老收音机还没坏。';
     else if(!w.radio.ending) text='五座信号台的坐标已记录在远征手记里。准备好零件与电池再出发。';
+    else if(!XS.done(s,'snowNight')) text='雪线末班车 · '+snowNext(s);
     return <div className="x-hint"><b><XIcon name="flag" size={16}/>行囊便笺</b><p>{text}</p></div>
 }
 function ExpSummary(p){
@@ -173,7 +178,7 @@ function xConstruct(game,id,to,done){
     },preview.hours,work);
 }
 function XCost(p){
-    var stock=XW.stock(p.s);
+    var stock=p.bagOnly?p.s.boxSaveData.bag.things:XW.stock(p.s);
     function guide(k){
         p.game.catalogItem=k;
         p.game.openMenu('book');
@@ -194,7 +199,7 @@ function ProjectRow(p){
     if(p.id==='solar'||p.id==='generator')label='修建'+job.name;
     if(p.id==='store')label='扩建蓄电池组';
     return <div className="x-project">
-        <div><strong><XIcon name={icon}/>{job.name}</strong><small>{xNumber(job.hours)} 小时</small><p>{spec.desc}</p>
+        <div><strong><XIcon name={icon}/>{job.name}</strong><small>{xNumber(job.hours)} 小时</small><p>{p.id==='solar'&&XS.done(s,'snowLamp')?'雪线灯网 · 每天最多发电 16 点，冬季 12 点。':spec.desc}</p>
             <XCost need={job.need} s={s} game={g}/>
         </div>
         <div>
@@ -612,7 +617,7 @@ function GridPanel(p){
         </div>:null}
         {grid&&grid.solar?<div className="x-grid-section">
             <div className="x-grid-row"><strong><XIcon name="sun" size={17}/>光伏电站</strong><span>累计供电 {grid.solarMade} 点</span></div>
-            <p>每天 7 至 18 点整各发 1 点电，冬季仅偶数整点发电。蓄满后暂停。</p>
+            <p>{s.eventSaveData.snowLamp.experienced?'雪线灯网 · 每天 7 至 18 点整各发 1 点电，非冬季每逢 9、12、15、18 点多发 1 点。':'每天 7 至 18 点整各发 1 点电，冬季仅偶数整点发电。'}蓄满后暂停。</p>
         </div>:null}
         {grid?<div className="x-grid-section">
             <div className="x-grid-row"><strong><XIcon name="moist" size={17}/>水井电泵</strong>
