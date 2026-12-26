@@ -10,7 +10,7 @@ play(async({page,click,assert,snap})=>{
     console.log('物资目录共',ids.length,'项');
     await search.fill('酒类');
     assert.deepEqual((await choose.locator('option').allTextContents()).sort(),
-        ['麦酒','果酒','温酒','鸡尾酒','极烈朗姆','冰镇酒','酒精'].sort());
+        ['麦酒','果酒','温酒','鸡尾酒','极烈朗姆','冰镇酒','酒精','昼莓酒'].sort());
     for(const [name,n] of [['极烈朗姆',1],['鸡尾酒',1],['冰镇酒',3],['温酒',3],['果酒',4]]){
         await click(name,guide.locator('.x-matches'));
         assert.equal(await entries.filter({hasText:'炊具'}).locator('.x-components').count(),n);

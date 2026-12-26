@@ -4,6 +4,44 @@
     const A = ExpAtlas, W = ExpWorld;
     const colors = {plain:'#a2b969', forest:'#5a9265', ridge:'#aa9578', river:'#63b5bb', snow:'#d8e4da', marsh:'#81a481', waste:'#dca668'};
     const sprites = {
+        station:[
+            '     ##       ',
+            '    #oo#  ##  ',
+            '   #oyyo##bd# ',
+            '  #oowyo##bb# ',
+            ' #RRRRRRRRRR# ',
+            '##############',
+            ' #wyywwwwyyw# ',
+            ' #wyyw##wyyw# ',
+            ' #wwwwbbwwww# ',
+            ' #TTTTbbTTTT# ',
+            '##############'
+        ],
+        garden:[
+            '    ######    ',
+            '   #wA#wAA#   ',
+            '  #wAA#wAAA#  ',
+            ' #wAAA#AAAAA# ',
+            '##############',
+            '#wA#Aw#AA#AwA#',
+            '#gA#RA#Ag#ARA#',
+            '#Tg#Tg#gg#ggT#',
+            '#TT#TT#TT#TTT#',
+            '##############'
+        ],
+        bell:[
+            '     ###     ',
+            '    #oyo#    ',
+            '  ###bbR###  ',
+            ' #yywwwyooo# ',
+            ' #ywwyyyoRR# ',
+            ' #yyyooooRR# ',
+            ' #yyooooRRR# ',
+            '#yyyyyyyyooo#',
+            '#############',
+            '    #ooo#    ',
+            '     ###     '
+        ],
         find:[
             '    #####    ',
             '  ##yyyyy##  ',
@@ -439,14 +477,15 @@
         }
         const symbols={river:'brook',swamp:'brook',gulf:'brook',orchard:'orchard',scrapyard:'junk',
             oilField:'pump',grave:'grave',fire:'flame',ice:'ice',iceberg:'ice',mountain:'ice',
-            dragon:'skull',dunguen:'skull',spiderPlace:'skull',robberPlace:'tent',den:'mine'};
+            dragon:'skull',dunguen:'skull',spiderPlace:'skull',robberPlace:'tent',den:'mine',
+            switchyard:'station',rootwood:'orchard',brassPit:'mine',dayGarden:'garden',bellFerry:'bell',platformZero:'train'};
         for(const id in A.sites){
             const p=A.sites[id], xy=project(p),k=W.key(p);
             if(xy.x<0 || xy.y<0 || xy.x>width || xy.y>height || !W.known(s,id))continue;
             const locked=!!W.lockReason(s,id), selected=k===W.key(view.target||w.pos);
-            const completed=w.radio.fixed[id];
+            const completed=w.radio.fixed[id] || (ExpSnow.stations[id] && ExpSnow.done(s,ExpSnow.stations[id].flag));
             if(view.full){
-                fill(c,xy.x-3,xy.y-3,6,6,completed?'#7cebd8':locked?'#7d7260':W.signals[id]?'#ff9657':'#ffe69c');
+                fill(c,xy.x-3,xy.y-3,6,6,completed?'#7cebd8':locked?'#7d7260':W.signals[id]?'#ff9657':ExpSnow.stations[id]?'#a3dcff':'#ffe69c');
                 if(selected)labels.push({p:xy,text:W.siteName(id),color:'#21493e'});
                 continue;
             }
@@ -462,7 +501,7 @@
                 /town|upgradePlace|goblinTown|fire|ice|ruins/.test(id)?'town':
                 /mine|dunguen|copperRidge|mountain|den|grave|crater|dragon/.test(id)?'mine':'chest';
             fill(c,xy.x-size*.31,xy.y+size*.17,size*.62,size*.13,'#2a463971');
-            if(!locked && ['forest','blackForest'].includes(id)) {
+            if(!locked && ['forest','blackForest','rootwood'].includes(id)) {
                 tree(c,xy.x-5,xy.y+3,size*.1); tree(c,xy.x+4,xy.y+size*.24,size*.13);
             } else sprite(c,icon,xy.x,xy.y-size*.10,size*(locked?.43:.77));
             if((!locked || selected) && (size>=32 || selected))labels.push({p:xy,text:W.siteName(id),color:completed?'#145049':locked?'#504c3d':'#193633'});

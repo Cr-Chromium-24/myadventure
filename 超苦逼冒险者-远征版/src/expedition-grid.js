@@ -26,13 +26,15 @@
     }
 
     // 以刚结束的一小时计，6 点到 7 点的日照在 7 点入账。
-    function sun(base, hour, season) {
+    function sun(base, hour, season, beacon) {
         const g = base && base.grid;
         if (!g || g.solar !== true || !Number.isInteger(hour) || hour < 7 || hour > 18) return;
-        if (season === 'winter' && hour % 2) return;
+        if (season === 'winter' && !beacon && hour % 2) return;
         if (!count(g.energy) || g.energy >= capacity(base) || !canIncrement(g.solarMade)) return;
-        g.energy++;
-        g.solarMade++;
+        const output = beacon && season !== 'winter' && hour % 3 === 0 ? 2 : 1;
+        const made = Math.min(output, capacity(base) - g.energy, 1e12 - g.solarMade);
+        g.energy += made;
+        g.solarMade += made;
     }
 
     function generationProblem(base) {

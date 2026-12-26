@@ -4,7 +4,7 @@ const vm=require('node:vm'),path=require('node:path'),fs=require('node:fs');
 const game=vm.createContext({React:{},jQuery:{}});
 game.window=game;
 const read=id=>fs.readFileSync(path.join(__dirname,'../src',id+'.js'),'utf8');
-for(const id of ['lib','data_item','data_studio','data_event','data_place','data_mst','data_dungeon','expedition-data',
+for(const id of ['lib','data_item','data_studio','data_event','data_place','data_mst','data_dungeon','expedition-data', 'expedition-snow',
     'data','expedition-atlas','expedition-grid','expedition-facilities','expedition-factory','expedition-robots','expedition-world','expedition-post','expedition-save'])
     vm.runInContext(read(id),game,{filename:id});
 const init=read('main').split('var MainComponent = React.createClass({')[1].split('getInitialState:')[1].split('childContextTypes:')[0].trim().replace(/,$/,'');

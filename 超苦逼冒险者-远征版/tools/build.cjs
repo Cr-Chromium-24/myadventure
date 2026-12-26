@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const babel = require('../src/browser.min.js');
 const src = path.join(__dirname,'..','src');
-const files = ['main.js','expedition-ui.js','expedition-map.js','expedition-menu.js'];
+const files = ['main.js','expedition-ui.js','expedition-map.js','expedition-menu.js','expedition-snow-ui.js'];
 const output = path.join(src,'expedition-app.js');
 const code = files.map(file=>{
     const raw = fs.readFileSync(path.join(src,file),'utf8').replace(/\r\n?/g,'\n');
@@ -12,7 +12,7 @@ const code = files.map(file=>{
     return text[1];
 }).join('\n')+'\nrender();\n';
 const app = babel.transform(code,{sourceMaps:false,comments:false,compact:true,filename:'expedition.jsx'}).code;
-const result = '// 由 tools/build.cjs 从四个界面源文件生成。请修改源文件后重新构建。\n(function(){\n'+app+'\n})();\n';
+const result = '// 由 tools/build.cjs 从界面源文件生成。请修改源文件后重新构建。\n(function(){\n'+app+'\n})();\n';
 if(fs.existsSync(output) && fs.readFileSync(output,'utf8').replace(/\r\n?/g,'\n')===result) console.log('离线界面已是最新版本');
 else {
     if(process.argv.includes('--check'))throw new Error('运行 node tools/build.cjs 以更新界面文件。');
