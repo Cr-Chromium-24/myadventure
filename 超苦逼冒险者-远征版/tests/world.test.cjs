@@ -11,7 +11,7 @@ const game = vm.createContext({React: {}, jQuery: {}});
 game.window = game;
 for (const file of [
     'lib', 'data_item', 'data_studio', 'data_event', 'data_place', 'data_mst', 'data_dungeon',
-    'expedition-data', 'expedition-snow', 'data', 'expedition-atlas', 'expedition-robots', 'expedition-world'
+    'expedition-data', 'expedition-snow','expedition-gate-sites','expedition-gate','expedition-gate-duel', 'data', 'expedition-atlas', 'expedition-robots', 'expedition-world'
 ]) vm.runInContext(read(file), game, {filename: file});
 const {ExpAtlas: A, ExpWorld: W, ExpRobots: R, ExpData: D} = game;
 const start = W.key(A.start), east = {x: A.start.x + 1, y: A.start.y};
@@ -119,7 +119,7 @@ test('从初始视野逐段探路，不抄近道穿雾，罗盘和疾行靴只�
 
 test('原版二十处和新增十二处地点都能从新档徒步抵达，保留各自的开放条件', () => {
     const places = Object.entries(game.PLACE_DATA);
-    assert.equal(places.length, 32);
+    assert.equal(places.length, 46);
     for (const [id, def] of places) {
         const s = fresh(), target = A.sites[id];
         assert.equal(W.siteName(id), def.name);

@@ -9,7 +9,7 @@ const read = id => fs.readFileSync(path.join(__dirname, '../src', id + '.js'), '
 const game = vm.createContext({React: {}, jQuery: {}});
 game.window = game;
 for (const id of ['lib', 'data_item', 'data_studio', 'data_event', 'data_place', 'data_mst',
-    'data_dungeon', 'expedition-data', 'expedition-snow', 'data', 'expedition-factory']) {
+    'data_dungeon', 'expedition-data', 'expedition-snow','expedition-gate-sites','expedition-gate','expedition-gate-duel', 'data', 'expedition-factory']) {
     vm.runInContext(read(id), game, {filename: id});
 }
 const F = game.ExpFactory;
@@ -74,7 +74,7 @@ test('所有制造、炼金及秘术配方按原用料和整批产量出货，�
         for (const [item, recipe] of Object.entries(table)) {
             assert.ok(visible.includes(item), target + ' / ' + item);
             const job = order(target, item);
-            box.things = {...recipe.require, battery: 1};
+            box.things = {...recipe.require, battery: (recipe.require.battery||0)+1};
             r.charge = 0;
             const before = JSON.stringify([s, r]);
             const result = F.describe(s, r, job);

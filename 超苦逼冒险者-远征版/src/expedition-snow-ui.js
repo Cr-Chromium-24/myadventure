@@ -31,7 +31,7 @@ function snowNext(s){
     if(!XS.done(s,'snowStop'))return '带上剪票钳，去零号站台挑战无名列车长。';
     if(!XS.ending(s))return '回到零号站台，决定煤球的去向。';
     if(!XS.done(s,'snowNight'))return '零号站台开放暴雪夜班。挑战极夜追猎者，取得极光棱晶。';
-    return '暴雪夜班已完成。制造台可打造巡夜灯，各站守卫仍可反复挑战。';
+    return '暴雪夜班已完成。制造台可打造巡夜灯，各站守卫仍可反复挑战。东部退信总局有一封你的信，详见手记「万址之门」。';
 }
 function SnowJournal(p){
     var g=p.game,s=g.state,finale=XS.endings[XS.ending(s)];

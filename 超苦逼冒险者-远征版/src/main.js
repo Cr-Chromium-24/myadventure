@@ -3104,6 +3104,8 @@ var PlaceComponent = React.createClass({
                     <div className="siteToolbar"><BtnHome placeName={name}/><span>{name === 'observatory'?'旧频率里传来求救声。五处信号台已记入手记。':PLACE_DATA[name].desc}</span></div>
                     <div className="tableOuter">
                     {PLACE_DATA[name].snow?<SnowSite game={this.props.game} id={name}/>:null}
+                    {name==='dunguen'?<DungeonEcho game={this.props.game}/>:null}
+                    {PLACE_DATA[name].gate?<GateSite game={this.props.game} id={name}/>:null}
                     <table className="table table-condensed table-hover">
                     {this.getPermittion() && haveResources?<thead><tr><td>资源</td><td>总量</td><td>生长</td><td>获得物品</td><td>需要</td><td></td></tr></thead>:null}
                     <tbody>
@@ -3572,7 +3574,7 @@ var BattleComponent = React.createClass({
         var dmg  = ITEM_DATA[selectedWeapon].damage;
         //特殊武器加成
         if(ITEM_DATA[selectedWeapon].curse){
-            dmg += mstState.maxHp * ITEM_DATA[selectedWeapon].curse;
+            dmg += (this.props.raid?Math.min(10000,mstState.maxHp):mstState.maxHp) * ITEM_DATA[selectedWeapon].curse;
         }
         if(ITEM_DATA[selectedWeapon].reiToDmg){
             dmg += ITEM_DATA[selectedWeapon].reiToDmg * generation;
@@ -3595,7 +3597,8 @@ var BattleComponent = React.createClass({
                 amount += bag[attr] * ((attr == 'humanMeat')?2:0);
                 // amount += bag[attr] * ((ITEM_DATA[attr].type == 'weapon' && ITEM_DATA[attr].weaponType == 'melee')?0.5:0);
             }
-            dmg += amount;
+            // 回响与门战遵循死灵法杖说明中的 1000 具上限。
+            dmg += this.props.raid?Math.min(2000,amount):amount;
             break;
         }
         dmg *= (1 + skillBuff) * (1 + equipBuff) * (1 + preBuff) * (1/(mstState.hpMul || 1));
@@ -3857,6 +3860,7 @@ var BattleComponent = React.createClass({
             }
         }
 
+        if(this.props.dungeonFloor)ExpGateDuel.addCrystals(rewardList,this.props.dungeonFloor);
         if(this.props.onVictory)this.props.onVictory();
         var wind = this.props.winScene?this.props.winScene:(
                 <div>
@@ -3875,6 +3879,7 @@ var BattleComponent = React.createClass({
         var mstName = this.props.mst;
         var playerHp = this.context.playerState['hp'].amount;
         var mst = this.context.mstState;
+        if(this.props.raid)return <GateDuel game={this.props.raid} battle={this} foe={mstName}/>;
         return  <div className = "battleField">
                     <BattleCharactorComponent name = '你' maxHp = {this.context.getMaxState('hp')} currentHp = {playerHp}/>
                     &nbsp;<span className="vs">vs</span>&nbsp;
@@ -3922,7 +3927,7 @@ var DungeonComponent = React.createClass({
     componentWillMount:function(){
         this.context.setTitle('地牢');
     },
-    getReward:function(stairCount){
+    getReward:function(stairCount,copies){
         //获得宝箱奖励
         var rewardLevel = Math.ceil(stairCount/10);
         var list = [];
@@ -3953,7 +3958,7 @@ var DungeonComponent = React.createClass({
                 }
             }
         }
-        return result;
+        return ExpGateDuel.addCrystals(result,stairCount,copies);
     },
     discoverInc:function(amount){
         //增加某一层的探索度
@@ -4040,8 +4045,7 @@ var DungeonComponent = React.createClass({
                     this.context.useTime(function(){
                         this.discoverInc(1);
                         var dungeonSaveData = this.context.dungeonSaveData;
-                        var get = this.getReward(dungeonSaveData.stairCount);
-                        get = cloneMul(get,2);
+                        var get = this.getReward(dungeonSaveData.stairCount,2);
                         this.context.useItem({dungeonKey:1},'bag');
                         dungeonSaveData.room.itemList = get;
                         dungeonSaveData.room.desc = null;
@@ -4173,7 +4177,7 @@ var DungeonComponent = React.createClass({
                 prefix[getRandom(o).attr] = true;
             }
 
-            var wind = <BattleComponent mst = {mst} prefix = {prefix} onWin = {this.discoverInc.bind(null,1)}/>
+            var wind = <BattleComponent mst = {mst} prefix = {prefix} dungeonFloor={dungeonSaveData.stairCount} onWin = {this.discoverInc.bind(null,1)}/>
             this.context.callWindow(wind);
         }
         switch(choice){
@@ -4329,6 +4333,7 @@ var DungeonComponent = React.createClass({
                     <div><ProgressComponent key = 'view' current = {dungeonSaveData.stairData[dungeonSaveData.stairCount] || 0} max = {MAX_DISCOVER}/></div>
                 </div>
                 <div>
+                    {ExpGateDuel.crystals(dungeonSaveData.stairCount)?<small className="echo-floor">{dungeonSaveData.stairCount<=100?'战胜敌人或开普通宝箱有 50% 概率额外获得 1 颗魂晶石':'战胜敌人或开普通宝箱额外获得 '+ExpGateDuel.crystals(dungeonSaveData.stairCount)+' 颗魂晶石'}</small>:null}
                     {getRoomDesc.bind(this)()}
                     {getChoices.bind(this)()}
                 </div>

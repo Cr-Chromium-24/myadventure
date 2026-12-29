@@ -138,6 +138,101 @@ button.x-danger,.warn,.x-why{color:#974d2f}.good{color:#236b54}
 .x-arrival>span+span{margin-left:14px}.x-arrival svg{margin-right:4px}
 .x-biomes .recorded{color:#16583d;font-weight:700;background:#dce8d5}
 .x-book-tabs{flex-wrap:wrap}
+/* 万址之门 · 盖金邮戳、暗紫夜空 */
+.gate-site,.gate-log,.gate-duel{text-align:left;line-height:1.6;font-size:14px}
+.gate-banner,.gate-enemy{background:#24263f url('../res/gate.svg') no-repeat right center;background-size:auto 100%;padding:14px 18px;border-radius:8px;color:#fff0c3;min-height:96px;box-shadow:inset 220px 0 40px -10px #24263f}
+.gate-banner h4,.gate-enemy h4{font:700 21px/1.6 "STZhongsong","Songti SC",serif;color:#ffedb9;letter-spacing:2px}
+.gate-banner small,.gate-enemy small{color:#eed4bc;letter-spacing:1px}
+.gate-banner>span,.gate-enemy h4 .gate-life{font-size:13px;letter-spacing:0;font-weight:400;color:#e0d9ed}
+.gate-site p,.gate-log p,.gate-duel p{margin:7px 0;font-size:14px}
+.gate-guide,.gate-task,.gate-letters{background:#ebe6ef;border-left:3px solid #805a7f;color:#4f3f61;padding:8px 12px;margin:9px 0}
+.gate-guide>button{margin:4px 0}
+.echo-floor{display:block;color:#386658;margin:5px 0}
+.echo-panel{background:#f6f6eb;border:1px solid #bdcdb9;margin:8px 0 10px;border-radius:7px;text-align:left;font-size:13px;overflow:hidden}
+.echo-panel>summary{padding:8px 12px;background:#e0ebdf;color:#23554d;cursor:pointer;font-weight:700}
+.echo-panel>summary:after{content:"展开挑战 ▾";float:right;font-size:12px;font-weight:500}
+.echo-panel[open]>summary:after{content:"收起 ▴"}
+.echo-panel>summary{display:flow-root}
+.echo-panel[open]>summary{background:#234f4d;color:#fff0c3}
+.echo-body{padding:2px 11px 5px}
+.echo-body p{font-size:13px;margin:5px 0}
+.echo-track{display:grid;gap:5px;grid-template-columns:repeat(6,minmax(0,1fr))}
+.echo-track button{display:flex;flex-direction:column;gap:1px;background:#fffdf5;padding:5px 2px;border-radius:5px}
+.echo-track small{color:inherit;font-weight:400}
+.echo-track button.lit{background:#dcead9;color:#315b44;border-color:#80a695}
+.echo-track button[aria-pressed=true]{background:#fae2b4;color:#723f1e;border-color:#c18a49}
+.echo-track button:hover{border-color:#4a7f6d}
+.echo-foe{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap;margin:10px 0 5px;color:#295850}
+.echo-foe strong{font-size:15px}
+.echo-foe p{margin:2px 0}
+.echo-body .gate-rules{margin:1px 0}
+@media(max-width:720px){.echo-track{grid-template-columns:repeat(3,minmax(0,1fr))}.echo-body{padding:4px 8px}.echo-foe button{width:100%}}
+.gate-task,.gate-letters{background:#f6edda;border-color:#ca8b41;color:#674325}
+.gate-dials button{margin:0 6px 8px 0}
+.gate-nav{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.gate-nav button{font-size:12px;min-height:30px;padding:4px 8px}
+.gate-dials .correct,.gate-marks b.lit{background:#daeadb;color:#175648;border-color:#91b8a6}
+.gate-letters .gate-sheet{margin-top:8px;border-radius:6px}
+.gate-marks,.gate-acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}
+.gate-marks b{display:block;text-align:center;border:1px dashed #b9b2ba;color:#6e6575;padding:9px;background:#efece8;border-radius:6px;letter-spacing:1px}
+.gate-marks small{display:block;font-weight:400}
+.gate-entry details,.gate-rules{font-size:13px;margin:7px 0}
+.gate-log .gate-entry p,.gate-rules p{font-size:13px;line-height:1.62}
+.gate-entry summary,.gate-rules summary{color:#695575;font-weight:600;cursor:pointer;padding:4px 0}
+.gate-rules[open]{background:#fffdf6;border:1px solid var(--line);padding:5px 12px;border-radius:5px}
+.gate-tabs,.gate-pulse,.gate-tool,.gate-sheet{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap}
+.gate-tabs{gap:3px;margin-top:10px}
+.gate-tabs>button{border-radius:6px 6px 0 0;box-shadow:none;border-bottom:0}
+.gate-tabs>button[aria-pressed=true]{background:#523d5d;border-color:#523d5d;color:#ffead6}
+.gate-tabs small,.gate-tool button,.gate-pulse>span{margin-left:auto}
+.gate-sheet{padding:10px 13px;background:#fffcf4;border:1px solid #d9cdbb;border-radius:0 6px 6px 6px;justify-content:space-between;border-top:2px solid #654d6d}
+.gate-sheet strong{font-size:16px;color:#523352}.gate-sheet p,.gate-sheet span{font-size:13px;margin:1px 0}
+.gate-challenge{background:#853a35;color:#fff1db;border-color:#763e38}
+.gate-challenge:hover{background:#a84832;color:white}
+.gate-red,.gate-sheet .gate-red{color:#a33627}
+.advan>div.gate-duel{padding:10px 18px}
+.gate-duel{font-variant-numeric:tabular-nums}
+.gate-enemy{min-height:0;padding:10px 14px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:7px}
+.gate-enemy h4{font-size:19px;line-height:1.4}
+.gate-enemy h4 .gate-life{font:13px/1.2 sans-serif;display:inline-block;margin-left:8px;background:#24263f9e}
+.gate-enemy i{display:block;grid-column:1/-1;height:6px;border-radius:9px;overflow:hidden;background:#131421}
+.gate-enemy em{display:block;height:100%;background:linear-gradient(90deg,#c05843,#f3bc67);transition:width .25s}
+.gate-pulse{font-size:13px;padding:8px 2px;gap:4px 20px}
+.gate-intent{background:#eee7ef;border:1px solid #d8cbda;border-radius:6px;padding:8px 12px;color:#55435b}
+.gate-intent b:first-child{font-size:14px}.gate-intent span:first-child b{color:#fff4d2;background:#614664;padding:2px 8px;border-radius:3px}
+.gate-intent p{margin:3px 0 0;font-size:13px}
+.gate-tool{font-size:13px;margin:9px 0}
+.gate-acts{margin:7px 0}
+.gate-acts>button{display:flex;flex-direction:column;gap:0;align-items:stretch;justify-content:flex-start;padding:0 0 6px;align-self:stretch;overflow:hidden;text-align:left;line-height:1.6;font-weight:400;min-height:126px}
+.gate-acts>button:not(:disabled){border-color:#b6c5bd}
+.gate-acts>button:hover:not(:disabled){background:#eef3e6;border-color:#437970}
+.gate-acts strong{display:flex;justify-content:space-between;align-items:center;padding:5px 10px;margin-bottom:4px;background:#275f57;font-size:15px;color:white}
+.gate-acts strong small{color:#f6f1d5;font-weight:400}
+.gate-acts .gate-guard strong{background:#3c6075}
+.gate-acts .gate-burst strong{background:#8a3e35}
+.gate-acts>button:disabled strong{background:#8b8e84}
+.gate-acts>button>div>*,.gate-acts>button>span{display:block;margin:0 10px;font-style:normal}
+.gate-foot{font-size:13px;color:#67452f;line-height:1.55}
+.gate-seals{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:5px 0}
+.gate-seals>span{font-size:12px;border:1px solid #c8b9c9;border-radius:4px;line-height:1.4;padding:2px 4px;color:#746775;background:#faf4ed}
+.gate-seals>span.due{border-color:#9c5936;background:#ffe2a6;color:#702e1d;font-weight:700}
+.gate-seals>span.signed{color:#22654d;border-color:#92b29a;background:#d8e8db}
+.gate-seals>small:last-child{flex-basis:100%}
+.gate-intent>div:first-child span+span{margin-left:6px}
+.gate-acts strong small{white-space:nowrap}
+.gate-acts>button>div>em{font-weight:700}
+.gate-log .gate-banner h4{margin:0}
+@media(max-width:590px){
+    .advan>div.gate-duel{padding:9px}
+    .gate-banner,.gate-enemy{padding:9px;background-size:auto 80px;box-shadow:inset 150px 0 22px -9px #24263f}
+    .gate-banner h4,.gate-enemy h4{font-size:17px}
+    .gate-banner small,.gate-banner span,.gate-enemy small{font-size:11px;letter-spacing:0;text-shadow:1px 1px 3px #161323}
+    .gate-marks,.gate-acts{gap:4px}.gate-marks b{padding:6px 0}
+    .gate-tabs>button{padding:4px 8px}.gate-tool,.gate-pulse{gap:5px}.gate-tool span{order:3}
+    .gate-acts strong{padding:5px 3px;font-size:14px}.gate-acts>button>div>*,.gate-acts>button>span{font-size:12px;margin:0 3px}
+    .gate-intent{font-size:12px;padding:6px}.gate-intent b:first-child{font-size:13px}
+    .gate-site p,.gate-log p{font-size:13px}
+}
 .x-find-material,.x-components,.x-studio-search{display:flex;gap:9px;align-items:center}
 .x-find-material>*{flex:1;min-width:0}
 .x-find-material small{flex:none;font-variant-numeric:tabular-nums}
@@ -191,6 +286,68 @@ button.x-danger,.warn,.x-why{color:#974d2f}.good{color:#236b54}
 .x-workshop{padding:0 20px!important}.x-subhead,.siteToolbar{padding:14px 0;flex-shrink:0}
 .x-subhead strong{font-size:17px}.x-subhead small{margin-left:auto}
 .x-work-body{min-height:0;overflow:auto;padding:0 7px 14px 0}
+/* 浮灯群岛 */
+.x-actions .x-sea-open{color:#21465a;background:#deece4;border-color:#adbfad}
+.sea-desk .x-subhead{gap:8px;padding:10px 0}
+.sea-desk .x-work-body{padding-right:3px}
+.sea-desk p,.sea-log p{font-size:14px;margin:7px 0}
+.sea-tabs{display:flex;gap:3px;margin-left:auto;padding:3px;background:#e5e2d1;border-radius:8px}
+.sea-tabs button{padding:3px 14px;min-height:28px;box-shadow:none;border:0;background:transparent}
+.sea-tabs button[aria-pressed=true]{color:#fff6da;background:#205059}
+.sea-banner{min-height:116px;padding:14px 18px;display:flex;flex-direction:column;justify-content:center;gap:6px;border-radius:8px;background:#123e4c url(../res/tidelight.svg) right center/auto 100% no-repeat;color:#fff6de}
+.sea-banner small{letter-spacing:1px;color:#b6e3d5;font-weight:600}.sea-banner span{font-size:12px;color:#ffdd9f}
+.sea-banner h4,.sea-log .sea-banner h4{font:700 23px/1.25 "STZhongsong","SimSun",serif;letter-spacing:2px;margin:0;color:#fff9dc}
+.sea-zones,.sea-choices{display:flex;gap:7px;margin:10px 0}
+.sea-zones button{flex:1;padding:6px 4px}
+.sea-zones button[aria-pressed=true]{background:#e2efdc;color:#20544b;border-color:#4b8874;box-shadow:inset 0 0 0 1px #56826d}
+.sea-desk .sea-prize,.sea-depot{color:#885a26;background:#f7e9c8;border-radius:6px;font-size:13px;padding:8px 12px}
+.sea-depot{margin-bottom:10px}.sea-depot button{margin-right:8px}
+.sea-meters,.sea-maneuvers,.sea-freight{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.sea-meters{font-variant-numeric:tabular-nums;justify-content:space-between;padding:3px 0 10px;font-size:13px}
+.sea-meters>strong{color:#214951;font-size:15px}.sea-meters>b:last-child{color:#23656b}
+.sea-gold{color:#925821}
+.sea-chart{height:clamp(184px,25vh,234px);border-radius:9px;overflow:hidden;position:relative;background-color:#194555;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='95' height='54'%3E%3Cpath d='M6 13q5 5 10 0t10 0M63 38q5 4 10 0t10 0' fill='none' stroke='%23a6e3df' stroke-opacity='.13'/%3E%3C/svg%3E"),radial-gradient(ellipse at top left,#36817c,transparent 65%),radial-gradient(ellipse at 90% 100%,#326977,transparent 70%)}
+.sea-zone-1{background-color:#153444}.sea-zone-2{background-color:#293457}.sea-zone-3{background-color:#3c2744}
+.sea-chart>svg{position:absolute;inset:0;pointer-events:none}
+.sea-chart button.sea-node{position:absolute;width:42px;height:42px;min-height:0;transform:translate(-50%,-50%);padding:0;border-radius:50%;background:#204959;border:1px solid #85b2ac;color:#ddede3;box-shadow:0 2px 3px #11303c96}
+.sea-node small{position:absolute;top:calc(100% - 4px);border-radius:5px;white-space:nowrap;background:#193f4d;color:#ddeddf;font:500 11px/1.4 "Microsoft YaHei UI",sans-serif;padding:1px 5px}
+.sea-chart button.sn-lens,.sea-chart button.sn-light{color:#ffce73;border:2px solid #eab96d;background:#504938}
+.sea-node.sn-lens small,.sea-node.sn-light small{background:#69411b;color:#ffdf9b}
+.sea-chart button.sn-radio{color:#e8c5ff}
+.sea-chart button.sn-flow,.sea-chart button.sn-grove,.sea-chart button.sn-port{color:#8be5cb}
+.sea-chart button.reachable,.sea-chart button.sea-node:hover{outline:2px solid #fff0ab;outline-offset:3px;background:#155f67;color:#fff5bf;z-index:1}
+.sea-chart button.aboard{background:#ffdc8c;border:2px solid #fffeea;color:#273d43;box-shadow:0 0 0 6px #ffe39842}
+.sea-chart button.aboard small{background:#f6d690;color:#243e45;font-weight:bold}
+.sea-chart button.sailed:not(.aboard){color:#96c7be;background:#1b4448;border-style:dashed}
+.sea-desk p.sea-message{font-size:13px;line-height:1.55;color:#28585c;margin:7px 0}
+.sea-question{background:#eae7d8;border-left:3px solid #977a63;padding:6px 10px}
+.sea-choices{margin:6px 0 9px}
+.sea-choices .sea-route{display:flex;flex:1;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:8px 10px;min-height:65px}
+.sea-route.to-lens:enabled{border-color:#c5822c;background:#ffe9b8;color:#714419}
+.sea-route.to-lens:enabled:hover{background:#ffdd92}
+.sea-route span{font-size:12px;font-weight:400}
+.sea-maneuvers button,.sea-freight button{font-size:12px;padding:4px 9px;min-height:28px}
+.sea-freight{margin:8px 0 4px;border-top:1px solid var(--line);padding-top:7px;justify-content:space-between}
+.sea-freight small{color:#215650;flex:1}
+.sea-log>.x-entry p{font-size:13px}
+@media(max-width:990px){
+    .sea-chart button.sea-node{height:32px;width:32px}.sea-node small{top:calc(100% - 3px);font-size:10px}
+    .sea-banner{min-height:104px;background-size:auto 100px;background-position:right bottom;box-shadow:inset 140px 0 50px #123e4c}
+    .x-actions button.x-sea-open{font-size:13px;padding:7px}
+    .sea-desk .x-subhead{gap:5px}.sea-tabs button{padding:3px 9px}
+}
+@media(max-width:595px){
+    .sea-desk .x-subhead>strong{font-size:14px}.sea-tabs button,.sea-desk .x-subhead>button{font-size:12px;padding:4px 8px}
+    .sea-chart button.sea-node{width:25px;height:25px}.sea-node .x-icon{height:15px;width:15px}
+    .sea-chart button.reachable{outline-offset:1px}.sea-node small{padding:1px 2px;letter-spacing:-.5px;top:100%}
+    .sea-meters{font-size:12px;gap:5px}.sea-meters strong{text-align:left;flex-basis:100%}
+    .sea-banner{min-height:94px;padding:9px;background-size:auto 84px;text-shadow:1px 1px 2px #0b3940}
+    .sea-banner h4,.sea-log .sea-banner h4{font-size:18px}.sea-banner span{font-size:11px}
+    .sea-zones{display:grid;grid-template-columns:1fr 1fr}
+    .sea-choices{gap:4px}.sea-choices .sea-route{padding:6px;justify-content:flex-start;font-size:12px}
+    .sea-route span{font-size:11px}.sea-route .x-icon{display:none}
+}
 .x-note{color:var(--muted);font-size:13px}
 .x-workshop>.x-tabs{overflow-x:auto;flex-shrink:0}
 .x-grid-head{background:linear-gradient(110deg,#163e39,#2e6252);border-radius:9px;color:var(--cream);padding:15px 18px}

@@ -567,6 +567,7 @@ var STATE_DATA = {
     },
 }
 var COOK_DATA = [
+    {name:"tideSoup",require:["glowKelp","fish"]},
     {name:"magicBread",require:["bread","dust"]},
 
     {name:"iceWater",require:["water","ice"]},

@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const babel = require('../src/browser.min.js');
 const src = path.join(__dirname,'..','src');
-const files = ['main.js','expedition-ui.js','expedition-map.js','expedition-menu.js','expedition-snow-ui.js'];
+const files = ['main.js','expedition-ui.js','expedition-map.js','expedition-menu.js','expedition-snow-ui.js','expedition-tide-ui.js','expedition-gate-ui.js'];
 const output = path.join(src,'expedition-app.js');
 const code = files.map(file=>{
     const raw = fs.readFileSync(path.join(src,file),'utf8').replace(/\r\n?/g,'\n');

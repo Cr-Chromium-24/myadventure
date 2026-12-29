@@ -24,7 +24,7 @@ function explored() {
     return world;
 }
 
-test('地图完整且固定，37 个地点互不重合，五座外环遗迹分属不同地貌', () => {
+test('地图完整且固定，51 个地点互不重合，五座外环遗迹分属不同地貌', () => {
     const copy = atlas(), types = new Set();
     assert.equal(A.W * A.H, 2989);
     for (let y = 0; y < A.H; y++) {
@@ -36,7 +36,7 @@ test('地图完整且固定，37 个地点互不重合，五座外环遗迹分�
         }
     }
     assert.equal(types.size, 7);
-    assert.equal(Object.keys(A.sites).length, 37);
+    assert.equal(Object.keys(A.sites).length, 51);
     assert.equal(A.siteAt(from.x, from.y), '');
     const biomes = new Set();
     for (const [id, p] of Object.entries(A.sites)) {

@@ -4,6 +4,19 @@
     const A = ExpAtlas, W = ExpWorld;
     const colors = {plain:'#a2b969', forest:'#5a9265', ridge:'#aa9578', river:'#63b5bb', snow:'#d8e4da', marsh:'#81a481', waste:'#dca668'};
     const sprites = {
+        portal:[
+            '    ######    ',
+            '   #oywwyo#   ',
+            '  #oy#AA#yo#  ',
+            ' #fy#TggT#yf# ',
+            ' #y#T#AA#T#y# ',
+            ' #o#gAwwAg#o# ',
+            ' #y#T#AA#T#y# ',
+            ' #fo#TggT#of# ',
+            '  #yo####oy#  ',
+            ' #byyooooyyb# ',
+            '##############'
+        ],
         station:[
             '     ##       ',
             '    #oo#  ##  ',
@@ -483,9 +496,10 @@
             const p=A.sites[id], xy=project(p),k=W.key(p);
             if(xy.x<0 || xy.y<0 || xy.x>width || xy.y>height || !W.known(s,id))continue;
             const locked=!!W.lockReason(s,id), selected=k===W.key(view.target||w.pos);
-            const completed=w.radio.fixed[id] || (ExpSnow.stations[id] && ExpSnow.done(s,ExpSnow.stations[id].flag));
+            const gate=ExpGate.sites[id];
+            const completed=w.radio.fixed[id] || (ExpSnow.stations[id] && ExpSnow.done(s,ExpSnow.stations[id].flag)) || (gate && ExpGate.clear(s,id));
             if(view.full){
-                fill(c,xy.x-3,xy.y-3,6,6,completed?'#7cebd8':locked?'#7d7260':W.signals[id]?'#ff9657':ExpSnow.stations[id]?'#a3dcff':'#ffe69c');
+                fill(c,xy.x-3,xy.y-3,6,6,completed?'#7cebd8':locked?'#7d7260':gate?'#f6a1d4':W.signals[id]?'#ff9657':ExpSnow.stations[id]?'#a3dcff':'#ffe69c');
                 if(selected)labels.push({p:xy,text:W.siteName(id),color:'#21493e'});
                 continue;
             }
@@ -497,7 +511,7 @@
                 if(selected||size>=32)labels.push({p:xy,text:W.siteName(id),color:'#39534a'});
                 continue;
             }
-            const icon=locked?'lock': symbols[id]?symbols[id]:W.signals[id]||id==='observatory'?'signal':
+            const icon=locked?'lock':gate?'portal':symbols[id]?symbols[id]:W.signals[id]||id==='observatory'?'signal':
                 /town|upgradePlace|goblinTown|fire|ice|ruins/.test(id)?'town':
                 /mine|dunguen|copperRidge|mountain|den|grave|crater|dragon/.test(id)?'mine':'chest';
             fill(c,xy.x-size*.31,xy.y+size*.17,size*.62,size*.13,'#2a463971');

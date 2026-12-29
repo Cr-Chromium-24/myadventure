@@ -207,6 +207,7 @@
     function radius(s) {
         const w = s.world;
         return 3 + (s.currentEquip.hand === 'compass' || s.currentEquip.neck === 'compass' ? 1 : 0)
+            + (s.currentEquip.head === 'tideLens' ? 2 : 0)
             + (Object.keys(w.radio.fixed).length >= 2 ? 1 : 0) + (w.radio.ending === 'atlas' ? 2 : 0);
     }
     function move(s,to,mode) {

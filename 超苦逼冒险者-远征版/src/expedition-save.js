@@ -276,6 +276,7 @@
             marks: grid(w.marks, '标记', v => text(v, '地图标记')),
             surveys: grid(w.surveys === undefined ? {} : w.surveys, '调查记录', v => integer(v, '调查选择', 0, 1)),
             post: ExpPost.clean(w.post),
+            tide: ExpTide.clean(w.tide,bases),
             radio: {started: flag(radio.started, '电台状态'), fixed, ending: radio.ending},
             stats: {
                 steps: integer(stats.steps, '累计步数'), hours: num(stats.hours, '旅行时长'),

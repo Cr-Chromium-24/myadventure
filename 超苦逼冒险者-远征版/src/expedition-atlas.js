@@ -37,7 +37,7 @@
         signal4:      {x: 23, y: 44},
         signal5:      {x:  4, y: 23}
     };
-    // 七境手札的随机序列依赖最初这批地点。新车站选在旧调查点之外。
+    // 七境手札的随机序列依赖最初这批地点。雪线和万址之门均避开原有调查点。
     const surveyAnchors = Object.values(sites);
     Object.assign(sites, {
         switchyard:   {x:12, y:12},
@@ -45,7 +45,21 @@
         brassPit:     {x: 5, y:11},
         dayGarden:    {x:12, y: 5},
         bellFerry:    {x: 1, y: 7},
-        platformZero: {x: 5, y: 1}
+        platformZero: {x: 5, y: 1},
+        gatePost:     {x:55, y:21},
+        gateSalt:     {x:48, y:15},
+        gateNeedle:   {x:48, y: 6},
+        gateAtlas:    {x:55, y: 2},
+        gateDial:     {x:15, y:36},
+        gatePendulum: {x: 8, y:41},
+        gateNoon:     {x: 2, y:47},
+        gateChoir:    {x:46, y:35},
+        gateMask:     {x:50, y:42},
+        gateName:     {x:54, y:47},
+        gateForge:    {x:16, y:30},
+        gateSpine:    {x: 7, y:33},
+        gateMirror:   {x: 4, y:37},
+        gateArch:     {x: 0, y:42}
     });
     const terrains = {
         plain:  {name: '草原', color: '#ced298', cost: 0.25},

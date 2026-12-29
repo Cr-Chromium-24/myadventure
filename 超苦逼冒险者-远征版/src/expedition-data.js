@@ -17,6 +17,19 @@
     ITEM_DATA.saltpeter.desc = '制作火药、电池的原料。可在溪流、矿洞、赤铜岭、湿地、星落坑采集，沼气池产肥时也会产出硝石。';
     ITEM_DATA.marshGasTank.desc = '每天转化池中每种原料各 1 份。除肥料外，每份原料还产出 1 份硝石，存入独立的硝石槽。';
     material('circuit', '电路板', 16, '控制机器人和飞机的核心。学会自动控制后，在制造台组装。');
+    material('pearlFog', '雾珠', 18, '潮雾在透镜上凝成的小珠。浮灯群岛的灯塔守会用它们改装打捞船。');
+    material('shellPlate', '虹贝甲片', 14, '沉帆海峡的礁石上藏着巨大的虹贝，贝壳比铁皮轻得多。');
+    material('whaleAmber', '鲸蜡琥珀', 90, '在长夜冰海或风暴眼点亮灯塔，鲸背镇的孩子会寄来一块金色的琥珀。');
+    material('tidePatch', '船用补片', 4, '遥控拾光号航行时，可从出发基地取 1 份恢复 2 点船体，每航次限用一次。');
+    ITEM_DATA.glowKelp = {name:'月光藻', type:'food', value:5, desc:'在藏宝湾采集或遥控拾光号打捞。和生鱼一起下锅煮汤。', canUse:true, effect:{moist:5,san:3}};
+    ITEM_DATA.tideSoup = {name:'月光鱼汤', type:'cooked', value:14, desc:'舀一勺，半个月亮就泡进了汤里。', canUse:true, effect:{full:22,moist:22,san:12,hp:8}};
+    ITEM_DATA.tideLens = {name:'照潮镜',type:'equip',equipType:'head',value:130,agileInc:8,desc:'探索地图的视野半径增加 2 格，射程优势增加 8 点。'};
+    ITEM_DATA.shellBoot = {name:'虹贝轻履',type:'equip',equipType:'foot',value:180,moveFaster:0.68,runChanceMul:0.7,desc:'步行耗时减少 32%，敌人追上你的概率降低 30%。'};
+    ITEM_DATA.whaleCharm = {name:'鲸歌吊坠',type:'equip',equipType:'neck',value:320,rec:{hp:1,ps:1},desc:'把它贴近耳朵，听见有小镇在唱歌。每游戏小时恢复 1 点生命和 1 点体力。'};
+    MAKE_DATA.tidePatch = {science:'wiring', timeNeed:1, amount:2, require:{wood:2,scrap:2}};
+    MAKE_DATA.tideLens = {science:'wiring', timeNeed:3, require:{pearlFog:5,wire:4,gem:1,iron:4}};
+    MAKE_DATA.shellBoot = {science:'wiring', timeNeed:4, require:{pearlFog:4,shellPlate:7,rope:2,iron:4}};
+    MAKE_DATA.whaleCharm = {science:'wiring', timeNeed:5, require:{whaleAmber:2,pearlFog:6,shellPlate:4,wire:4}};
 
     function research(id, name, requiresScience, hours, materials, desc) {
         ITEM_DATA[id] = {name: name, type: 'unknownBonus', desc: desc};
@@ -119,6 +132,8 @@
     PLACE_DATA.mine.resource.quarry = deposit('石壁', '开采', {stone: 8}, {ps: 5, pickaxe: 1}, 1.5, 15, 0.25);
     PLACE_DATA.mine.resource.copperVein = deposit('细铜脉', '开采', {copperOre: 2}, {ps: 5, pickaxe: 1}, 1.5, 10, 0.2);
     PLACE_DATA.ruins.resource.oldEngine = deposit('废弃引擎', '拆解', {scrap: 6}, {ps: 8, pickaxe: 1}, 2, 12, 0.25);
+    PLACE_DATA.gulf.resource.moonBed = deposit('月光藻滩', '捞取', {glowKelp:3}, {ps:4}, 1, 12, 0.25);
+    PLACE_DATA.gulf.desc = '水手替拾光号校准了潮汐表。今后从任意基地出航，初始电量和电量上限都增加 1 点。';
 
     MST_DATA.scrapMole = {
         name: '发条鼹鼠', maxHp: 54, damage: 8, range: 2, chaseChance: 0.25,

@@ -2,6 +2,7 @@ var expeditionUI = Text(function(){/*
 var XW = ExpWorld, XA = ExpAtlas;
 var gameContext = {game:React.PropTypes.object.isRequired};
 var xPaths = {
+    boat:'M2 14h20l-4 5H6z M12 2v12 M12 3l7 8h-7 M9 6l-5 5h5z M2 22l5-1 5 1 5-1 5 1',
     map:'M2 5l6-3 8 3 6-3v17l-6 3-8-3-6 3z M8 2v17 M16 5v17',
     build:'M15 3l6 6-4 4-2-2-10 10-2-2 10-10-2-2-4 2 2-4z',
     flag:'M5 22V3M5 4c5-5 9 4 16-1v11c-7 5-11-4-16 1',
@@ -58,7 +59,10 @@ function ItemArt(p) {
     var id=p.item, data=ITEM_DATA[id];
     var name=({axe:'build',wood:'full',water:'moist',bread:'full',part:'settings',pickaxe:'build',fuel:'fuel',crudeOil:'fuel',battery:'ps',circuit:'robot',paper:'book',bark:'full',scroll:'map',fruit:'farm',herb:'farm',
         frostResin:'moist',bellOre:'magicTable',starSand:'skill',dayBerry:'sun',dayWine:'alchemyTable',whistle:'rail',bellHeart:'settings',nightCore:'train',auroraShard:'magicTable',
-        pineBoots:'walk',ringRifle:'target',sunWand:'sun',nightWatch:'clock',auroraLantern:'radio'})[id] ||
+        pineBoots:'walk',ringRifle:'target',sunWand:'sun',nightWatch:'clock',auroraLantern:'radio',
+        gateInk:'moist',gateFlint:'magicTable',gateDust:'clock',gateNib:'edit',gateWax:'sun',gateGlass:'target',gateStar:'skill',
+        gateFoil:'map',gateCell:'ps',gateGun:'target',gateRifle:'target',gateRod:'edit',gateStaff:'moon',gateBoots:'walk',gateChain:'lock',
+        tidePatch:'build',pearlFog:'moon',shellPlate:'boat',whaleAmber:'sun',glowKelp:'farm',tideLens:'target',shellBoot:'walk',whaleCharm:'boat'})[id] ||
         ({food:'farm',cooked:'full',met:'bigBox',weapon:'build',poizon:'alchemyTable',equip:'skill',quest:'flag',tool:'build',bullet:'ps',art:'magicTable'})[data.type];
     return <span className={'x-item-art art-'+data.type+' art-'+id}><XIcon name={name} size={20}/></span>;
 }
@@ -99,7 +103,11 @@ function SceneHeading(p){
 }
 function FieldHint(p) {
     var s=p.game.state, w=s.world, text='走到地点所在的格子，选择进入。开车前记得带上燃油。';
-    if(XS.stations[s.currentScene]&&s.mstState.cycle)text='留意本回合弱点。两行可以选不同武器，伤害已经算入弱点加成。想撤退时点「跑路」。';
+    if(s.currentScene==='home'&&s.world.tide&&s.world.tide.active)text='拾光号在航，返回「'+w.bases[s.world.tide.active.home].name+'」的浮灯群岛面板可以续航。离开控制台后航程暂停，可以存档。';
+    else if(s.mstState.gate||(s.mstState.echo))text='断锚用折返，封缄用贯穿，汲电用牵引。偏移满 100 会被拉回本站。稳相针每战可用一次。';
+    else if(s.currentScene==='dunguen')text='地牢 71 层起有机会获得魂晶石，101 层起战斗和宝箱必得。121 层起可在入口挑战地牢回响。完成暴雪夜班也可开启整条试炼。';
+    else if(XQ.sites[s.currentScene]||XQ.sites[XA.siteAt(w.pos.x,w.pos.y)])text=XQ.goal(s);
+    else if(XS.stations[s.currentScene]&&s.mstState.cycle)text='留意本回合弱点。两行可以选不同武器，伤害已经算入弱点加成。想撤退时点「跑路」。';
     else if(XS.stations[s.currentScene]||XS.stations[XA.siteAt(w.pos.x,w.pos.y)])text=snowNext(s);
     else if(!s.placeSaveData.forest.visited)text='出门后选中西北方的静谧森林。带上斧子砍两次树，就能做床铺和制造台了。';
     else if(s.currentScene==='forest')text='采集后点「全部拾取」。给流浪汉一些吃的，他认得去银溪镇的路。';
@@ -110,6 +118,7 @@ function FieldHint(p) {
     else if(!w.radio.started) text='请溪流的长者标注湿地，然后去风向台。也许那台老收音机还没坏。';
     else if(!w.radio.ending) text='五座信号台的坐标已记录在远征手记里。准备好零件与电池再出发。';
     else if(!XS.done(s,'snowNight')) text='雪线末班车 · '+snowNext(s);
+    else if(!XQ.done(s,'gateLetter9'))text='万址之门 · '+XQ.goal(s);
     return <div className="x-hint"><b><XIcon name="flag" size={16}/>行囊便笺</b><p>{text}</p></div>
 }
 function ExpSummary(p){
@@ -156,6 +165,7 @@ var CampView=React.createClass({
             <div className="x-actions">
                 <button onClick={xWorkshop.bind(null,g,'motor')}><XIcon name="build"/>工程工坊</button>
                 <button onClick={xWorkshop.bind(null,g,'tasks')}><XIcon name="robot"/>机器人</button>
+                {s.boxSaveData.scienceTable.things.wiring?<button className="x-sea-open" onClick={openTide.bind(null,g)}><XIcon name="boat"/>浮灯群岛</button>:null}
                 {b.grid?<button title="管理电力" onClick={xWorkshop.bind(null,g,'grid')}><XIcon name="ps"/>{b.grid.energy}/{ExpGrid.capacity(b)}</button>:null}
                 <button className="x-primary x-leave" onClick={this.props.onLeave}><XIcon name="map" size={21}/>出门 · 世界地图<XIcon name="arrow"/></button>
             </div>
@@ -256,6 +266,7 @@ function xProductionLines(s,r){
         {name:'酿酒制油',icon:'fuel',need:['alco','alchemyTable'],steps:[['alco','alco_beer',12],['alco','alco_fruitAlco',12],['alchemyTable','fuel',24]]}
     ];
     var base=s.world.bases[r.home];
+    if(s.boxSaveData.scienceTable.things.wiring)lines.push({name:'船坞备料',icon:'boat',need:['makeTable'],steps:[['makeTable','wire',12],['makeTable','battery',8],['makeTable','tidePatch',4]]});
     if(base.grid&&base.grid.generator)lines.splice(1,0,{name:'燃油补给',icon:'fuel',need:['makeTable'],steps:[['makeTable','fuel',Math.min(999999,base.grid.reserve+12)]]});
     return lines.filter(function(line){
         line.steps=line.steps.filter(function(pair){
@@ -558,7 +569,7 @@ var RobotList=React.createClass({
             </div>:!count?<div className="x-empty"><XIcon name="robot" size={38}/>
                 <h4>{home&&!totals[home]?'该基地还没有机器人':'没有符合条件的机器人'}</h4>
                 <button onClick={this.filter.bind(null,'','')}>查看全部机器人</button>
-            </div>:<p className="x-note">达到上限、缺料或等待成熟时顺次切换。普通目标上限 0 表示不限。每次优先用所属基地的 1 点电，无电时用电池。每节可用 4 次，运输每趟最多 8 件。</p>}
+            </div>:<p className="x-note">达到上限、缺料或等待成熟时顺次切换。普通目标上限 0 表示不限。每次优先用所属基地的 1 点电，无电时用电池。每节可用 4 次，运输每趟最多 {ExpRobots.capacity(s)} 件。</p>}
             {w.robots.map(function(r){
                 var visible=(!home||r.home===home)&&(!type||r.type===type);
                 return <RobotPanel key={r.id} game={g} robot={r} visible={visible}/>;

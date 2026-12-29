@@ -290,7 +290,10 @@ function Guide(p){
         ['值夜的人','首次进入风向台，记下五座信号台的坐标。','observatory',w.radio.started],
         ['让齿轮转起来','从赤铜岭带回铜矿，研究电工基础和自动控制。在工程工坊制造机器人。','copperRidge',w.robots.length>0],
         ['转生之石','备好魂晶石，在地牢入口打破魔王的封印。','dunguen',s.generation>0],
-        ['雪线末班车','带 2 节电池和 4 根铜线前往西北折返站。手记的「雪线末班车」页可追踪车票和站点。','switchyard',!!ExpSnow.ending(s)]
+        ['地牢回响','抵达地牢 121 层或完成暴雪夜班。在地牢入口或退信总局挑战回响，首胜提升门战伤害，第四段解锁魂晶石炼金。','dunguen',ExpGateDuel.level(s)===6],
+        ['雪线末班车','带 2 节电池和 4 根铜线前往西北折返站。手记的「雪线末班车」页可追踪车票和站点。','switchyard',!!ExpSnow.ending(s)],
+        ['浮灯群岛','在有大箱子的基地研究电工基础，组装拾光号。收集透镜点亮三座灯塔，学会鲸背镇的装箱法。','',!!ExpTide.data(s).wins[2]],
+        ['万址之门 · 终局',ExpGate.goal(s),'gatePost',ExpGate.done(s,'gateReady')]
     ];
     function row(j){
         var can=j[2]&&XW.known(s,j[2])&&g.canSave();
@@ -437,7 +440,8 @@ var xMaterialKeywords=(function(){
     var index={};
     xMaterials.forEach(function(k){
         var item=ITEM_DATA[k],wine=k==='alco'||(item.isDrink&&/酒|朗姆/.test(item.name));
-        index[k]=[item.name,k,TYPE_DATA[item.type].name,aliases[k]||'',wine?'酒类':'',item.isDrink?'饮品':''].join(' ').toLowerCase();
+        var sea=['pearlFog','shellPlate','whaleAmber','glowKelp','tideSoup','tidePatch','tideLens','shellBoot','whaleCharm'].indexOf(k)>=0;
+        index[k]=[item.name,k,TYPE_DATA[item.type].name,aliases[k]||'',wine?'酒类':'',item.isDrink?'饮品':'',sea?'浮灯群岛 航海 船坞':'',k.indexOf('gate')===0?'万址之门 门战 逆址':''].join(' ').toLowerCase();
     });
     return index;
 })();
@@ -477,6 +481,7 @@ var SupplyGuide=React.createClass({
             })}</div>;
         }
         var tips={iron:'铁镐可以采铁。矿洞库存较少时，还可以拆解旧车坞的车轴，或在古老的废墟打机械士兵。',
+            reiPart:'地牢战斗和普通宝箱在 71～100 层有 50% 概率额外给 1 颗。101 / 121 / 141 / 151 层起分别额外给 1 / 2 / 3 / 5 颗，钥匙宝箱按双份结算。第四段地牢回响首胜后，炼金台和制作机器人可批量炼制。',
             part:'从银溪镇的垃圾堆起步。废墟也有大量零件，可以节约炼制用的铁。',
             noWeapon:'空手战斗时使用的默认攻击，不占背包格子。',
             water:'基地水井可以取水，冬季结冰时暂停取水。',
@@ -543,6 +548,16 @@ var SupplyGuide=React.createClass({
                 source.push(node.action+'「'+node.name+'」每次 '+amount*(1+(s.skill.greedy||0)*SKILL_DATA.greedy.buff)+' 件'+
                     (need.length?' · 需要'+need.join('、'):'')+(ps.visited?' · 剩余 '+ps.resource[r].amount+' 次':''));
             });
+            if(current==='reiPart'&&ExpGateDuel.echoSite(id)){
+                source.push('地牢回响可反复挑战，每次获得 1～8 颗魂晶石，首胜翻倍。');
+                if(id==='dunguen')source.push('前往地牢 · 从 71 层开始掉落，101 层起战胜敌人或开启宝箱必得。');
+            }
+            if(p.gate){
+                ExpGate.keys(id).forEach(function(k){
+                    var f=MST_DATA[k];
+                    if(f.reward[current])source.push('挑战「'+f.name+'」必得 '+f.reward[current]+' 件');
+                });
+            }
             if(p.snow){
                 var guardian=ExpSnow.stations[id].boss;
                 var bosses=id==='platformZero'?[guardian,'polarHunt']:[guardian];
@@ -566,6 +581,9 @@ var SupplyGuide=React.createClass({
                 {source.map(function(desc,i){return <p key={i}>{desc}</p>;})}
             </div>);
         });
+        var seaSource=({glowKelp:'乘拾光号进入藻林，或完成芦苇浅湾。',pearlFog:'捞起透镜、探索虹贝礁或点亮灯塔。',shellPlate:'从沉帆海峡开始的虹贝礁可以打捞，点亮第二座及以后的灯塔也可获得。',whaleAmber:'点亮长夜冰海或风暴眼的灯塔。'})[current];
+        if(seaSource)located.unshift(<div className="x-entry" key="sea"><strong><XIcon name="boat" size={16}/>浮灯群岛</strong>
+            <p>{seaSource}在基地遥控打捞船，归港后货物存入出发基地的大箱子。</p></div>);
         return <div className="x-supply" ref="guide">
             {search}
             <h4><ItemArt item={current}/> {item.name} · {TYPE_DATA[item.type].name} · 随身 {s.boxSaveData.bag.things[current]||0} 件</h4>
@@ -588,11 +606,13 @@ var Journal=React.createClass({
         var g=this.props.game,s=g.state,w=s.world,page=this.state.page;
         return <div>
             <h3>远征手记</h3>
-            <div className="x-tabs x-book-tabs">{['guide','supply','snow','survey','radio','post','bases','log'].map(function(id,i){
-                return <button key={id} className={page===id?'selected':''} onClick={function(){this.setState({page:id})}.bind(this)}>{['目标','物资','雪线末班车','七境手札','长夜电台','远方邮差','基地','行程记录'][i]}</button>
+            <div className="x-tabs x-book-tabs">{['guide','supply','gate','tide','snow','survey','radio','post','bases','log'].map(function(id,i){
+                return <button key={id} className={page===id?'selected':''} onClick={function(){this.setState({page:id})}.bind(this)}>{['目标','物资','万址之门','浮灯群岛','雪线末班车','七境手札','长夜电台','远方邮差','基地','行程记录'][i]}</button>
             }.bind(this))}</div>
             {page==='guide'?<Guide game={g}/>:null}
+            {page==='gate'?<GateBook game={g}/>:null}
             {page==='snow'?<SnowJournal game={g}/>:null}
+            {page==='tide'?<TideBook game={g}/>:null}
             {page==='supply'?<SupplyGuide game={g} item={this.state.item}/>:null}
             {page==='survey'?<SurveyBook game={g}/>:null}
             {page==='radio'?<RadioLog game={g}/>:null}

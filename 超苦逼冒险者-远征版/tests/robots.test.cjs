@@ -10,7 +10,7 @@ const game = vm.createContext({React: {}, jQuery: {}});
 game.window = game;
 for (const name of [
     'lib', 'data_item', 'data_studio', 'data_event', 'data_place', 'data_mst', 'data_dungeon',
-    'expedition-data', 'expedition-snow', 'data', 'expedition-atlas', 'expedition-factory', 'expedition-robots'
+    'expedition-data', 'expedition-snow','expedition-gate-sites','expedition-gate','expedition-gate-duel', 'data', 'expedition-atlas', 'expedition-factory', 'expedition-robots'
 ]) {
     const file = path.join(__dirname, '../src', name + '.js');
     vm.runInContext(fs.readFileSync(file, 'utf8'), game, {filename: name});

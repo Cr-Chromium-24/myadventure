@@ -13,7 +13,7 @@ function source(name) {
 }
 for (const file of [
     'lib', 'data_item', 'data_studio', 'data_event', 'data_place', 'data_mst', 'data_dungeon',
-    'expedition-data', 'expedition-snow', 'data', 'expedition-atlas', 'expedition-factory', 'expedition-robots', 'expedition-world', 'expedition-post', 'expedition-save'
+    'expedition-data', 'expedition-snow','expedition-gate-sites','expedition-gate','expedition-gate-duel', 'data', 'expedition-atlas', 'expedition-factory', 'expedition-robots', 'expedition-world', 'expedition-post', 'expedition-islands','expedition-tide','expedition-save'
 ]) vm.runInContext(source('src/' + file), game, {filename: file});
 // 直接使用游戏的默认状态，避免测试夹具在升级后与真实开局不一致。
 const main = source('src/main').split('var MainComponent = React.createClass({')[1];

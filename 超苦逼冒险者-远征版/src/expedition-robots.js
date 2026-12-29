@@ -4,6 +4,10 @@
 
     const CHARGE = 4;   // 一节电池支持的往返次数
     const CAPACITY = 8; // 一趟运输的最大件数
+    function capacity(state) {
+        const tide = state.world.tide;
+        return tide && tide.wins[2] ? 12 : CAPACITY;
+    }
     const MAX_RESERVE = 999999;
     const MAX_ORDERS = 12;
     const MAX_SLOTS = 128;
@@ -11,7 +15,8 @@
     const materials = new Set([
         'wood', 'bark', 'fruit', 'herb', 'wheat', 'part', 'water', 'flower', 'seed',
         'iron', 'saltpeter', 'carrot', 'hay', 'fertilizer', 'fish', 'veg',
-        'stone', 'copperOre', 'crudeOil', 'scrap', 'frostResin', 'bellOre', 'dayBerry', 'starSand'
+        'stone', 'copperOre', 'crudeOil', 'scrap', 'frostResin', 'bellOre', 'dayBerry', 'starSand', 'glowKelp',
+        'gateFlint', 'gateDust', 'gateInk'
     ]);
     const tools = new Set(['ps', 'axe', 'pickaxe', 'shovel', 'hoe']);
     const denBoxResources = new Set(['town:gold', 'town:gem', 'goblinTown:ironStatue', 'goblinTown:woodStatue']);
@@ -254,7 +259,7 @@
                 const energy = power ? (item === 'fuel' ? '另需 1 份燃油发电，' : '另需 1 节供电，') : '';
                 return fail(keep + energy + '等待补货');
             }
-            info.amount = Math.min(CAPACITY, surplus, limit ? limit - info.stock : CAPACITY);
+            info.amount = Math.min(capacity(state), surplus, limit ? limit - info.stock : Infinity);
         }
         if (info.stock + info.amount > 1e12) return fail('收货数量异常，请检查存档');
         const freesSlot = source === destination &&
@@ -480,6 +485,6 @@
         }
     }
 
-    global.ExpRobots = {CHARGE, CAPACITY, MAX_RESERVE, MAX_ORDERS, MAX_SLOTS, add, targets, items,
+    global.ExpRobots = {CHARGE, CAPACITY, capacity, MAX_RESERVE, MAX_ORDERS, MAX_SLOTS, add, targets, items,
         configure, configureOrders, orders, describe, supplyOrders, setEnabled, status, tick};
 })(window);
